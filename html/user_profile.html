@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil de Usuario</title>
+    <link rel="stylesheet" href="/styles/user_profile.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <div class="user-profile-panel">
+        <div class="profile-header">
+            <div class="avatar-container">
+                <img src="/Image/avatar.png" alt="Avatar de usuario" class="profile-avatar">
+                <button class="edit-avatar-btn" aria-label="Cambiar avatar"><i class="fas fa-camera"></i></button>
+            </div>
+            <h2 class="user-name" contenteditable="true">Juan Pérez</h2>
+            <p class="user-email">juan.perez@example.com</p>
+            <button class="save-profile-btn" style="display: none;">Guardar cambios</button>
+        </div>
+
+        <div class="profile-section">
+            <h3 class="section-title"><i class="fas fa-user-circle"></i> Información Personal</h3>
+            <div class="editable-field">
+                <label for="phone">Teléfono:</label>
+                <span class="field-value" contenteditable="true" id="phone">+51 987 654 321</span>
+            </div>
+            <div class="editable-field">
+                <label for="location">Ubicación:</label>
+                <span class="field-value" contenteditable="true" id="location">Lima, Perú</span>
+            </div>
+        </div>
+
+        <div class="profile-section">
+            <h3 class="section-title"><i class="fas fa-heart"></i> Preferencias de Viaje</h3>
+            <div class="preferences-chips">
+                <div class="chip" data-pref="naturaleza">Naturaleza <i class="fas fa-check"></i></div>
+                <div class="chip" data-pref="aventura">Aventura</div>
+                <div class="chip active" data-pref="cultura">Cultura <i class="fas fa-check"></i></div>
+                <div class="chip" data-pref="gastronomia">Gastronomía</div>
+            </div>
+        </div>
+        
+        <div class="profile-section">
+            <h3 class="section-title"><i class="fas fa-history"></i> Historial</h3>
+            
+            <div class="history-list">
+                <h4>Itinerarios guardados</h4>
+                <div class="history-item">
+                    <span>Aventura en Tarma</span>
+                    <span class="item-date">2025-09-20</span>
+                </div>
+                <div class="history-item">
+                    <span>Fin de semana en Jauja</span>
+                    <span class="item-date">2025-08-15</span>
+                </div>
+            </div>
+
+            <div class="history-list">
+                <h4>Mis valoraciones</h4>
+                <div class="history-item">
+                    <span>Catarata El Velo de la Novia</span>
+                    <div class="item-rating"><i class="fas fa-star"></i> 4.5</div>
+                </div>
+                <div class="history-item">
+                    <span>Restaurante El Molino</span>
+                    <div class="item-rating"><i class="fas fa-star"></i> 5.0</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

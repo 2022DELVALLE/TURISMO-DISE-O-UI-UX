@@ -1,0 +1,155 @@
+:root {
+    --primary-color: #3f51b5;
+    --text-color: #333;
+    --card-bg-color: #fff;
+    --bg-color: #f7f9fc;
+    --border-color: #ddd;
+    --shadow-color: rgba(0, 0, 0, 0.1);
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--bg-color);
+    padding: 40px 20px;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+}
+
+.itinerary-card {
+    width: 100%;
+    max-width: 400px;
+    background-color: var(--card-bg-color);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px var(--shadow-color);
+    padding: 25px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.itinerary-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+}
+
+.itinerary-title {
+    margin: 0;
+    font-size: 1.4em;
+    color: var(--text-color);
+}
+
+.itinerary-duration {
+    font-size: 0.9em;
+    color: #666;
+}
+
+.itinerary-duration i {
+    color: var(--primary-color);
+    margin-right: 5px;
+}
+
+.card-body {
+    margin-bottom: 20px;
+}
+
+.creation-date {
+    font-size: 0.8em;
+    color: #999;
+    margin: 0 0 15px;
+}
+
+/* Mini timeline visual */
+.itinerary-timeline-visual {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5px;
+}
+
+.timeline-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    text-align: center;
+}
+
+.timeline-step i {
+    font-size: 1.2em;
+    color: var(--primary-color);
+}
+
+.step-label {
+    font-size: 0.8em;
+    color: #666;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 80px;
+}
+
+.timeline-line {
+    flex-grow: 1;
+    height: 2px;
+    background-color: #ddd;
+    margin: 0 10px;
+}
+
+/* Acciones de la tarjeta */
+.card-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.action-btn {
+    border: none;
+    background-color: transparent;
+    cursor: pointer;
+    font-size: 1em;
+    color: var(--primary-color);
+    border-radius: 20px;
+    padding: 10px;
+    transition: all 0.2s ease;
+}
+
+.action-btn i {
+    font-size: 1.2em;
+}
+
+.play-btn {
+    background-color: var(--primary-color);
+    color: white;
+    font-weight: bold;
+    flex-grow: 1;
+}
+
+.play-btn:hover {
+    background-color: #5c6bc0;
+}
+
+.edit-btn:hover, .share-btn:hover, .delete-btn:hover {
+    background-color: var(--bg-color);
+}
+
+.delete-btn {
+    color: #d32f2f;
+}
+
+.delete-btn:hover {
+    color: #c62828;
+}
+
+@media (max-width: 450px) {
+    .itinerary-card {
+        max-width: 100%;
+    }
+}

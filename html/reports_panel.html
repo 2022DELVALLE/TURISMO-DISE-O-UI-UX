@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Reportes</title>
+    <link rel="stylesheet" href="/styles/reports_panel.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <div class="reports-panel">
+        <div class="panel-header">
+            <h2>Métricas de la Plataforma</h2>
+            <div class="panel-controls">
+                <div class="filter-group">
+                    <label for="date-filter">Período:</label>
+                    <select id="date-filter">
+                        <option value="last-month">Último mes</option>
+                        <option value="last-quarter">Último trimestre</option>
+                        <option value="last-year">Último año</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="region-filter">Región:</label>
+                    <select id="region-filter">
+                        <option value="all">Todas</option>
+                        <option value="junin">Junín</option>
+                        <option value="lima">Lima</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        
+        <div class="kpi-cards-container">
+            <div class="kpi-card">
+                <div class="kpi-icon"><i class="fas fa-eye"></i></div>
+                <div class="kpi-info">
+                    <span class="kpi-label">Visitas Únicas</span>
+                    <span class="kpi-value">12,450</span>
+                </div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-icon"><i class="fas fa-star"></i></div>
+                <div class="kpi-info">
+                    <span class="kpi-label">Calificación Promedio</span>
+                    <span class="kpi-value">4.7</span>
+                </div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-icon"><i class="fas fa-ticket-alt"></i></div>
+                <div class="kpi-info">
+                    <span class="kpi-label">Tickets Abiertos</span>
+                    <span class="kpi-value">25</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="charts-container">
+            <div class="chart-card">
+                <h3>Atractivos más visitados</h3>
+                <div class="chart-placeholder">
+                    <img src="https://via.placeholder.com/600x300.png?text=Gráfico+de+Barras" alt="Gráfico de atractivos más visitados.">
+                </div>
+            </div>
+            
+            <div class="chart-card">
+                <h3>Estado de Tickets</h3>
+                <div class="chart-placeholder">
+                    <img src="https://via.placeholder.com/300x300.png?text=Gráfico+de+Pastel" alt="Gráfico del estado de los tickets.">
+                </div>
+            </div>
+            
+            <div class="chart-card">
+                <h3>Actividad de Usuarios</h3>
+                <div class="chart-placeholder">
+                    <img src="https://via.placeholder.com/600x300.png?text=Gráfico+de+Líneas" alt="Gráfico de la actividad de usuarios.">
+                </div>
+            </div>
+        </div>
+        
+    </div>
+
+</body>
+</html>

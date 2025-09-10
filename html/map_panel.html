@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Mapa Interactivo</title>
+    <link rel="stylesheet" href="/styles/map_panel.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <div class="map-panel-container">
+        <div class="map-container">
+            <img src="https://via.placeholder.com/1200x800.png?text=Mapa+Interactivo+de+Recursos" alt="Mapa de la región con puntos de interés.">
+        </div>
+
+        <button class="map-btn my-location-btn" aria-label="Mi ubicación">
+            <i class="fas fa-crosshairs"></i>
+        </button>
+
+        <div class="map-controls zoom-controls">
+            <button class="map-btn zoom-in-btn" aria-label="Acercar"><i class="fas fa-plus"></i></button>
+            <button class="map-btn zoom-out-btn" aria-label="Alejar"><i class="fas fa-minus"></i></button>
+        </div>
+
+        <div class="map-legend">
+            <h4>Tipos de recursos</h4>
+            <ul>
+                <li><span class="legend-icon naturaleza"></span> Naturaleza</li>
+                <li><span class="legend-icon aventura"></span> Aventura</li>
+                <li><span class="legend-icon cultura"></span> Cultura</li>
+            </ul>
+        </div>
+
+        <div class="map-marker is-selected">
+            <i class="fas fa-map-marker-alt"></i>
+            <div class="marker-pulse"></div>
+        </div>
+
+        <div class="map-marker map-cluster">
+            <span>5+</span>
+        </div>
+        
+        <div class="sr-only">
+            <h2>Lista de recursos en el mapa</h2>
+            <ul>
+                <li>Catarata El Velo de la Novia, ubicada en Tarma, Perú.</li>
+                <li>Laguna de Paca, ubicada en Jauja, Perú.</li>
+                <li>Bosque de Pinos, ubicado en Huancayo, Perú.</li>
+            </ul>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Filtros</title>
+    <link rel="stylesheet" href="/styles/filters_panel.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <aside class="filters-panel">
+        <div class="panel-header">
+            <h3>Filtros</h3>
+            <button class="clear-filters-btn">Limpiar</button>
+        </div>
+
+        <div class="filter-group">
+            <h4 class="filter-title">
+                <i class="fas fa-tags"></i> Tipo
+            </h4>
+            <div class="filter-options">
+                <label class="checkbox-container">Aventura
+                    <input type="checkbox" checked="checked">
+                    <span class="checkmark"></span>
+                </label>
+                <label class="checkbox-container">Naturaleza
+                    <input type="checkbox">
+                    <span class="checkmark"></span>
+                </label>
+                <label class="checkbox-container">Cultura
+                    <input type="checkbox">
+                    <span class="checkmark"></span>
+                </label>
+            </div>
+        </div>
+
+        <div class="filter-group">
+            <h4 class="filter-title">
+                <i class="fas fa-dollar-sign"></i> Costo
+            </h4>
+            <div class="slider-container">
+                <input type="range" min="0" max="100" value="50" class="filter-slider" id="cost-slider">
+                <div class="slider-tooltip">S/ 50</div>
+            </div>
+        </div>
+
+        <div class="filter-group">
+            <h4 class="filter-title">
+                <i class="fas fa-road"></i> Distancia
+            </h4>
+            <div class="slider-container">
+                <input type="range" min="0" max="100" value="25" class="filter-slider" id="distance-slider">
+                <div class="slider-tooltip">25 km</div>
+            </div>
+        </div>
+
+        <div class="filter-group">
+            <h4 class="filter-title">
+                <i class="fas fa-clock"></i> Horario
+            </h4>
+            <div class="filter-options">
+                <label class="checkbox-container">Abierto ahora
+                    <input type="checkbox">
+                    <span class="checkmark"></span>
+                </label>
+            </div>
+        </div>
+
+        <div class="filter-group">
+            <h4 class="filter-title">
+                <i class="fas fa-info-circle"></i> Comodidades
+            </h4>
+            <div class="filter-options toggle-options">
+                <div class="toggle-container">
+                    <label class="toggle-switch">
+                        <input type="checkbox">
+                        <span class="slider round"></span>
+                    </label>
+                    <span>Pet-friendly</span>
+                </div>
+                <div class="toggle-container">
+                    <label class="toggle-switch">
+                        <input type="checkbox">
+                        <span class="slider round"></span>
+                    </label>
+                    <span>Accesible</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="panel-actions">
+            <button class="apply-btn">Aplicar Filtros</button>
+        </div>
+    </aside>
+
+</body>
+</html>

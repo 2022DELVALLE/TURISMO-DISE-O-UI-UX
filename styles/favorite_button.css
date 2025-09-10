@@ -1,0 +1,77 @@
+:root {
+    --primary-color: #3f51b5;
+    --favorite-color: #f44336;
+    --border-color: #ddd;
+    --text-color: #666;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: #f7f9fc;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.favorite-button-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.favorite-btn {
+    border: 1px solid var(--border-color);
+    background-color: white;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.5em;
+    color: var(--text-color);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: all 0.2s ease;
+}
+
+.favorite-btn:hover {
+    border-color: var(--favorite-color);
+    color: var(--favorite-color);
+}
+
+/* Estado activo del botón */
+.favorite-btn[aria-pressed="true"] {
+    border-color: var(--favorite-color);
+    background-color: var(--favorite-color);
+    color: white;
+    /* La animación se aplica al presionar */
+    animation: pop-bounce 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.favorite-btn[aria-pressed="true"] .heart-icon {
+    font-weight: 900; /* Ícono sólido cuando está activo */
+}
+
+/* Animación de "pop" y "bounce" */
+@keyframes pop-bounce {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+/* Estilo para el icono */
+.heart-icon {
+    /* Por defecto, es el ícono vacío */
+    transition: font-weight 0.2s ease;
+}
+
+/* El contador de favoritos */
+.favorite-count {
+    font-size: 1.1em;
+    font-weight: bold;
+    color: var(--text-color);
+}
+
+/* El contador cambia de color cuando el botón está activo */
+.favorite-btn[aria-pressed="true"] + .favorite-count {
+    color: var(--favorite-color);
+}

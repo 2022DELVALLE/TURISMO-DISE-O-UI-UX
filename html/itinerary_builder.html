@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editor de Itinerario</title>
+    <link rel="stylesheet" href="/styles/itinerary_builder.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <div class="itinerary-builder">
+        <div class="builder-toolbar">
+            <h1 class="itinerary-title">Itinerario: Viaje a Tarma</h1>
+            <div class="toolbar-actions">
+                <button class="toolbar-btn save-btn"><i class="fas fa-save"></i> Guardar</button>
+                <button class="toolbar-btn share-btn"><i class="fas fa-share-alt"></i> Compartir</button>
+                <button class="toolbar-btn optimize-btn"><i class="fas fa-magic"></i> Optimizar ruta</button>
+            </div>
+        </div>
+
+        <div class="editor-main-container">
+            <aside class="resources-panel">
+                <h3>Recursos Disponibles</h3>
+                <div class="resource-card draggable" draggable="true">
+                    <img src="https://via.placeholder.com/50x50.png" alt="Catarata El Velo de la Novia">
+                    <div class="resource-info">
+                        <h5>Catarata El Velo de la Novia</h5>
+                        <p>Naturaleza</p>
+                    </div>
+                </div>
+                <div class="resource-card draggable" draggable="true">
+                    <img src="https://via.placeholder.com/50x50.png" alt="Bosque de Pinos">
+                    <div class="resource-info">
+                        <h5>Bosque de Pinos</h5>
+                        <p>Aventura</p>
+                    </div>
+                </div>
+                <div class="resource-card draggable" draggable="true">
+                    <img src="https://via.placeholder.com/50x50.png" alt="Restaurante La Cabaña">
+                    <div class="resource-info">
+                        <h5>Restaurante La Cabaña</h5>
+                        <p>Comida</p>
+                    </div>
+                </div>
+            </aside>
+
+            <div class="itinerary-timeline">
+                <div class="day-card-container active-day" data-day="1">
+                    <div class="day-header">
+                        <h3>Día 1</h3>
+                        <p class="day-date">Lunes, 21 de Octubre</p>
+                    </div>
+                    <div class="droppable-area">
+                        <div class="itinerary-item" draggable="true">
+                            <i class="fas fa-sort-alt"></i>
+                            <span class="item-time">9:00 AM</span>
+                            <div class="item-content">
+                                <img src="https://via.placeholder.com/40x40.png" alt="Bosque de Pinos">
+                                <div class="item-details">
+                                    <h4>Bosque de Pinos</h4>
+                                    <p class="item-note">Llevar agua y protector solar.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="itinerary-item" draggable="true">
+                            <i class="fas fa-sort-alt"></i>
+                            <span class="item-time">1:00 PM</span>
+                            <div class="item-content">
+                                <img src="https://via.placeholder.com/40x40.png" alt="Restaurante La Cabaña">
+                                <div class="item-details">
+                                    <h4>Restaurante La Cabaña</h4>
+                                    <p class="item-note">Almuerzo.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="drop-placeholder">
+                            Arrastra un recurso aquí
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="day-card-container" data-day="2">
+                    <div class="day-header">
+                        <h3>Día 2</h3>
+                        <p class="day-date">Martes, 22 de Octubre</p>
+                    </div>
+                    <div class="droppable-area">
+                        <div class="drop-placeholder">
+                            Arrastra un recurso aquí
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

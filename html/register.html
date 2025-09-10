@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro</title>
+    <link rel="stylesheet" href="/styles/register.css">
+</head>
+<body>
+    <div class="registro-container">
+        <div class="registro-image">
+            <img src="/Image/register.png" alt="Ilustración de una persona tomando una selfie">
+        </div>
+        
+        <div class="registro-form-wrapper">
+            <form class="registro-form">
+                <h2>Registrar</h2>
+                <div class="form-group">
+                    <input type="text" id="nombre" name="nombre" placeholder="Nombre" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="email" name="email" placeholder="Email" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="password" name="password" placeholder="Contraseña" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="confirm-password" name="confirm-password" placeholder="Repetir Contraseña" required>
+                </div>
+                
+                <div class="preferences-group">
+                    <p class="preferences-title">Selecciona tus preferencias:</p>
+                    <div class="chips-container">
+                        <input type="checkbox" id="nat-chip" name="preferencias" value="Naturaleza">
+                        <label for="nat-chip" class="chip">Naturaleza</label>
+                        <input type="checkbox" id="cult-chip" name="preferencias" value="Cultura">
+                        <label for="cult-chip" class="chip">Cultura</label>
+                        <input type="checkbox" id="aventura-chip" name="preferencias" value="Aventura">
+                        <label for="aventura-chip" class="chip">Aventura</label>
+                        <input type="checkbox" id="relajo-chip" name="preferencias" value="Relajo">
+                        <label for="relajo-chip" class="chip">Relajo</label>
+                    </div>
+                </div>
+
+                <button type="submit" class="registro-button">Registrar</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,96 @@
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: #f0f2f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.registro-container {
+    display: flex;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    max-width: 900px;
+    width: 90%;
+    border: 1px solid #e0e0e0;
+}
+
+.registro-image {
+    flex: 1;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: white; /* Fondo blanco para la imagen */
+}
+
+.registro-image img {
+    max-width: 110%; /* Imagen un poco más grande */
+    height: auto;
+}
+
+.registro-form-wrapper {
+    flex: 1;
+    padding: 40px;
+}
+
+.registro-form h2 {
+    font-size: 2em;
+    color: #333;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 16px;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #007bff;
+}
+
+.registro-button {
+    width: 100%;
+    padding: 15px;
+    background-color: #87CEEB;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.registro-button:hover {
+    background-color: #6495ED;
+}
+
+/* Diseño responsivo */
+@media (max-width: 768px) {
+    .registro-container {
+        flex-direction: column;
+        max-width: 400px;
+    }
+
+    .registro-image {
+        padding: 10px;
+        background-color: white;
+    }
+}

@@ -1,0 +1,207 @@
+:root {
+    --primary-color: #3f51b5;
+    --text-color: #333;
+    --panel-bg-color: #fff;
+    --bg-color: #f7f9fc;
+    --border-color: #ddd;
+    --shadow-color: rgba(0, 0, 0, 0.1);
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--bg-color);
+    padding: 40px 20px;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+}
+
+.user-profile-panel {
+    width: 100%;
+    max-width: 700px;
+    background-color: var(--panel-bg-color);
+    border-radius: 12px;
+    box-shadow: 0 4px 15px var(--shadow-color);
+    padding: 30px;
+}
+
+/* Encabezado del perfil */
+.profile-header {
+    text-align: center;
+    padding-bottom: 25px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.avatar-container {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 15px;
+}
+
+.profile-avatar {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--primary-color);
+}
+
+.edit-avatar-btn {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    font-size: 0.9em;
+    cursor: pointer;
+    box-shadow: 0 2px 5px var(--shadow-color);
+    transition: background-color 0.2s ease;
+}
+
+.edit-avatar-btn:hover {
+    background-color: #5c6bc0;
+}
+
+.user-name {
+    font-size: 1.8em;
+    margin: 0;
+    color: var(--text-color);
+}
+
+.user-email {
+    font-size: 0.9em;
+    color: #999;
+    margin-top: 5px;
+}
+
+.save-profile-btn {
+    margin-top: 15px;
+    padding: 8px 15px;
+    background-color: var(--success-color);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.save-profile-btn:hover {
+    background-color: #43a047;
+}
+
+/* Secciones del perfil */
+.profile-section {
+    margin-bottom: 30px;
+}
+
+.section-title {
+    font-size: 1.3em;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 5px;
+}
+
+.section-title i {
+    margin-right: 10px;
+}
+
+/* Campos editables */
+.editable-field {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.editable-field label {
+    font-weight: bold;
+    color: #555;
+    flex-shrink: 0;
+}
+
+.field-value {
+    color: var(--text-color);
+    flex-grow: 1;
+    text-align: right;
+    outline: none;
+    cursor: pointer;
+    padding: 5px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    transition: border-color 0.2s ease;
+}
+
+.field-value:hover,
+.field-value:focus {
+    border-color: var(--primary-color);
+}
+
+/* Preferencias (chips) */
+.preferences-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.chip {
+    background-color: #eee;
+    color: #666;
+    padding: 8px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.chip.active {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.chip.active .fa-check {
+    margin-left: 5px;
+}
+
+/* Historial */
+.history-list {
+    margin-bottom: 20px;
+}
+
+.history-list h4 {
+    margin: 0 0 10px;
+    font-size: 1.1em;
+    color: #555;
+}
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    background-color: var(--bg-color);
+    border-radius: 8px;
+    margin-bottom: 8px;
+}
+
+.item-date, .item-rating {
+    font-size: 0.9em;
+    color: #999;
+}
+
+.item-rating i {
+    color: gold;
+    margin-right: 5px;
+}
+
+@media (max-width: 450px) {
+    .user-profile-panel {
+        padding: 20px;
+    }
+}
