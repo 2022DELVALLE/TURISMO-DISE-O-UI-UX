@@ -5,115 +5,95 @@
     --bg-color: #fff;
     --border-color: #ddd;
     --icon-size: 24px;
+    --body-bg-color: #f0f2f5; /* Variable añadida para el color de fondo del body */
 }
 
-/* Estilo para el cuerpo y la barra de desplazamiento */
+/* Estilos de base (mobile-first) */
 body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    background-color: #f0f2f5;
+    background-color: var(--body-bg-color); /* Usamos la variable para mayor consistencia */
     margin: 0;
-    overflow-y: hidden; /* Oculta la barra de desplazamiento vertical */
+    overflow-y: scroll;
 }
 
-/* Para navegadores WebKit (Chrome, Safari) */
-body::-webkit-scrollbar {
-    display: none;
-}
-
+/* Encabezado */
 .top-header {
     width: 100%;
     height: var(--header-height);
     background-color: var(--bg-color);
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-    position: fixed; /* Fija el encabezado a la ventana gráfica */
-    top: 0; /* Lo coloca en la parte superior */
+    position: fixed;
+    top: 0;
     z-index: 1000;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0 20px;
+    padding: 0 15px;
     box-sizing: border-box;
     transition: all 0.3s ease-in-out;
 }
 
-.header-left, .header-center, .header-right {
+.header-left,
+.header-center,
+.header-right {
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 10px;
 }
 
 .logo {
-    font-size: 1.5em;
+    font-size: 1.2em;
     font-weight: bold;
     color: var(--primary-color);
     text-decoration: none;
 }
 
-.header-center {
-    flex-grow: 1;
-    justify-content: center;
-}
-
+/* Búsqueda */
 .search-shortcut {
-    flex-grow: 1;
-    max-width: 600px;
-    display: flex;
-    align-items: center;
-    background-color: #f0f2f5;
-    padding: 8px 15px;
-    border-radius: 20px;
-    color: #666;
-    text-decoration: none;
-    transition: background-color 0.3s ease;
+    display: none; /* Se oculta en móviles por defecto */
 }
 
-.search-shortcut:hover {
-    background-color: #e0e2e5;
-}
-
-.search-shortcut i {
-    margin-right: 8px;
-}
-
+/* Íconos y Avatar */
 .header-right {
     position: relative;
-    gap: 25px;
+    gap: 15px; /* Mantener la consistencia en el espaciado */
 }
 
 .icon-wrapper {
     position: relative;
     cursor: pointer;
-    font-size: var(--icon-size);
+    font-size: 20px;
     color: var(--text-color);
 }
 
 .avatar {
-    width: 40px;
-    height: 40px;
+    width: 35px;
+    height: 35px;
     border-radius: 50%;
     cursor: pointer;
 }
 
 .badge {
     position: absolute;
-    top: -5px;
-    right: -10px;
+    top: -3px;
+    right: -8px;
     background-color: var(--primary-color);
-    color: white;
-    font-size: 0.7em;
-    padding: 2px 6px;
+    color: var(--white); /* Uso de una variable si existe, si no, mantenerlo */
+    font-size: 0.6em;
+    padding: 2px 5px;
     border-radius: 50%;
 }
 
+/* Menús desplegables */
 .dropdown-menu {
     position: absolute;
-    top: calc(100% + 15px);
+    top: calc(100% + 10px);
     right: 0;
     background-color: var(--bg-color);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     border-radius: 8px;
     padding: 10px 0;
-    min-width: 200px;
+    min-width: 180px;
     z-index: 1000;
     opacity: 0;
     visibility: hidden;
@@ -134,7 +114,7 @@ body::-webkit-scrollbar {
 }
 
 .dropdown-menu li {
-    padding: 10px 20px;
+    padding: 8px 15px;
 }
 
 .dropdown-menu li:hover {
@@ -145,33 +125,81 @@ body::-webkit-scrollbar {
     text-decoration: none;
     color: var(--text-color);
     display: block;
+    font-size: 0.9em;
 }
 
 .notifications-list {
-    min-width: 250px;
+    min-width: 220px;
 }
 
 .notifications-list h4 {
-    margin: 0 0 10px 20px;
+    margin: 0 0 8px 15px;
     color: #555;
+    font-size: 1em;
 }
 
 .notifications-list ul {
     border-top: 1px solid #eee;
-    padding-top: 10px;
+    padding-top: 8px;
 }
 
-@media (max-width: 768px) {
-    .header-center {
-        display: none;
-    }
-
+/* Estilos para escritorio y tablets */
+@media (min-width: 768px) {
     .top-header {
-        justify-content: space-around;
-        padding: 0 10px;
+        padding: 0 20px;
     }
 
+    .header-left,
+    .header-center,
     .header-right {
-        gap: 15px;
+        gap: 20px;
+    }
+    
+    .logo {
+        font-size: 1.5em;
+    }
+
+    .header-center {
+        flex-grow: 1;
+        justify-content: center;
+    }
+    
+    .search-shortcut {
+        display: flex; /* Se muestra en desktop */
+        flex-grow: 1;
+        max-width: 600px;
+        align-items: center;
+        background-color: var(--body-bg-color); /* Usamos la variable para el color de fondo */
+        padding: 8px 15px;
+        border-radius: 20px;
+        color: #666;
+        text-decoration: none;
+        transition: background-color 0.3s ease;
+    }
+    
+    .search-shortcut:hover {
+        background-color: #e0e2e5;
+    }
+    
+    .search-shortcut i {
+        margin-right: 8px;
+    }
+    
+    .icon-wrapper {
+        font-size: var(--icon-size);
+    }
+    
+    .avatar {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .badge {
+        font-size: 0.7em;
+        padding: 2px 6px;
+    }
+
+    .dropdown-menu {
+        top: calc(100% + 15px);
     }
 }

@@ -13,9 +13,14 @@ body {
     margin: 0;
     display: flex;
     justify-content: center;
+    align-items: center;
+    min-height: 100vh;
 }
 
-.result-card {
+/* ============================================== */
+/* Bloque: card                                   */
+/* ============================================== */
+.card {
     width: 100%;
     max-width: 350px;
     background-color: var(--card-bg-color);
@@ -26,62 +31,61 @@ body {
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.result-card:hover {
+.card:hover {
     transform: translateY(-5px);
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
 }
 
-.card-image-wrapper {
-    /* Nueva altura para dar más espacio a la imagen completa */
+.card__image-wrapper {
     height: 250px;
     overflow: hidden;
     position: relative;
-    display: flex; /* Para centrar la imagen si es necesario */
+    display: flex;
     justify-content: center;
     align-items: center;
 }
 
-.card-image-wrapper img {
+.card__image-wrapper img {
     width: 100%;
     height: 100%;
-    object-fit: contain; /* Asegura que la imagen se vea completa */
+    object-fit: contain;
     display: block;
     transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
-.result-card:hover .card-image-wrapper img {
-    transform: scale(1.05); /* Efecto de zoom más sutil */
+.card:hover .card__image-wrapper img {
+    transform: scale(1.05);
 }
 
-.card-content {
+.card__content {
     padding: 20px;
 }
 
-.card-title {
+.card__title {
     font-size: 1.5em;
     margin: 0 0 10px;
     color: var(--text-color);
 }
 
-.card-info-top {
+.card__info-top {
     display: flex;
     align-items: center;
     gap: 15px;
     margin-bottom: 15px;
 }
 
-.card-rating {
+.card__rating {
     font-weight: bold;
     color: var(--primary-color);
     font-size: 1.1em;
 }
 
-.card-rating i {
+.card__rating i {
     color: gold;
     margin-right: 5px;
 }
 
-.card-excerpt {
+.card__excerpt {
     font-size: 0.9em;
     color: #666;
     line-height: 1.4;
@@ -93,14 +97,14 @@ body {
     display: -webkit-box;
 }
 
-.card-tags {
+.card__tags {
     display: flex;
     gap: 8px;
     margin-top: 15px;
     margin-bottom: 20px;
 }
 
-.tag {
+.card__tag {
     background-color: #e6e6e6;
     color: #555;
     padding: 4px 10px;
@@ -108,12 +112,12 @@ body {
     font-size: 0.8em;
 }
 
-.card-actions {
+.card__actions {
     display: flex;
     gap: 10px;
 }
 
-.action-btn {
+.card__action-btn {
     flex: 1;
     background-color: var(--card-bg-color);
     color: var(--primary-color);
@@ -126,16 +130,16 @@ body {
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.action-btn i {
+.card__action-btn i {
     margin-right: 5px;
 }
 
-.action-btn:hover {
+.card__action-btn:hover {
     background-color: var(--primary-color);
     color: white;
 }
 
-.favorite-button {
+.card__favorite-btn {
     position: absolute;
     top: 15px;
     right: 15px;
@@ -153,7 +157,7 @@ body {
     transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
-.favorite-button.is-active {
+.card__favorite-btn.is-active {
     color: #f44336;
     animation: pop-fav 0.5s ease-in-out;
 }
@@ -165,7 +169,7 @@ body {
 }
 
 @media (max-width: 450px) {
-    .result-card {
+    .card {
         max-width: 100%;
     }
 }

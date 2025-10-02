@@ -1,6 +1,20 @@
+/* Variables CSS para una mejor mantenibilidad */
+:root {
+    --bg-color-primary: #f0f2f5; /* Fondo general de la página */
+    --bg-color-secondary: #f7f9fc; /* Fondo del área de imagen */
+    --card-bg-color: #ffffff; /* Color de fondo de la tarjeta de login */
+    --primary-color: #87CEEB; /* Color principal del botón */
+    --primary-color-hover: #6495ED; /* Tono de hover para el botón */
+    --text-color: #333; /* Color de texto principal */
+    --border-color: #ccc; /* Color del borde de los inputs */
+    --focus-color: #007bff; /* Color del borde al enfocar */
+    --shadow-color: rgba(0, 0, 0, 0.1);
+}
+
+/* Estilos de la página */
 body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    background-color: #f0f2f5;
+    background-color: var(--bg-color-primary);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -8,23 +22,25 @@ body {
     margin: 0;
 }
 
+/* Contenedor principal de login */
 .login-container {
     display: flex;
-    background-color: white;
+    background-color: var(--card-bg-color);
     border-radius: 12px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 20px var(--shadow-color);
     overflow: hidden;
     max-width: 900px;
     width: 90%;
 }
 
+/* Sección de la imagen */
 .login-image {
     flex: 1;
     padding: 20px;
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: #f7f9fc; /* Fondo claro para la imagen */
+    background-color: var(--bg-color-secondary);
 }
 
 .login-image img {
@@ -33,6 +49,7 @@ body {
     display: block;
 }
 
+/* Sección del formulario */
 .login-form-wrapper {
     flex: 1;
     padding: 40px;
@@ -41,7 +58,7 @@ body {
 .login-form h2 {
     text-align: center;
     font-size: 2em;
-    color: #333;
+    color: var(--text-color);
     margin-bottom: 30px;
 }
 
@@ -52,7 +69,7 @@ body {
 .form-group input {
     width: 100%;
     padding: 12px;
-    border: 1px solid #ccc;
+    border: 1px solid var(--border-color);
     border-radius: 8px;
     box-sizing: border-box;
     font-size: 16px;
@@ -60,13 +77,13 @@ body {
 
 .form-group input:focus {
     outline: none;
-    border-color: #007bff;
+    border-color: var(--focus-color);
 }
 
 .login-button {
     width: 100%;
     padding: 15px;
-    background-color: #87CEEB; /* Botón en un tono celeste */
+    background-color: var(--primary-color);
     color: white;
     font-size: 18px;
     font-weight: bold;
@@ -77,18 +94,19 @@ body {
 }
 
 .login-button:hover {
-    background-color: #6495ED;
+    background-color: var(--primary-color-hover);
 }
 
-/* Diseño responsivo */
+/* Diseño responsivo para pantallas pequeñas */
 @media (max-width: 768px) {
     .login-container {
         flex-direction: column;
         max-width: 400px;
+        box-shadow: 0 2px 10px var(--shadow-color); /* Sombra más sutil en móviles */
     }
 
     .login-image {
         padding: 10px;
-        background-color: #fff;
+        background-color: var(--card-bg-color); /* Cambia el fondo a blanco en móviles */
     }
 }

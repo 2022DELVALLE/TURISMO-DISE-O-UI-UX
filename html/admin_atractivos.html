@@ -9,109 +9,124 @@
 </head>
 <body>
 
-    <div class="admin-panel">
-        <div class="panel-header">
-            <h2>Gestión de Atractivos Turísticos</h2>
-            <button class="add-new-btn"><i class="fas fa-plus"></i> Nuevo Atractivo</button>
-        </div>
+    <div class="page">
+        <main class="admin-panel">
+            <header class="admin-panel__header">
+                <h2 class="admin-panel__title">Gestión de Atractivos Turísticos</h2>
+                <button class="admin-panel__btn admin-panel__btn--add">
+                    <i class="fas fa-plus"></i> Nuevo Atractivo
+                </button>
+            </header>
 
-        <div class="table-container">
-            <table class="atractivos-table">
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Nombre</th>
-                        <th>Tipo</th>
-                        <th>Ubicación</th>
-                        <th>Estado</th>
-                        <th>Acciones</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>101</td>
-                        <td>Catarata El Velo de la Novia</td>
-                        <td>Naturaleza</td>
-                        <td>Tarma, Perú</td>
-                        <td>Activo</td>
-                        <td>
-                            <button class="action-btn edit-btn" aria-label="Editar"><i class="fas fa-edit"></i></button>
-                            <button class="action-btn delete-btn" aria-label="Eliminar"><i class="fas fa-trash-alt"></i></button>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>102</td>
-                        <td>Bosque de Pinos</td>
-                        <td>Aventura</td>
-                        <td>Huancayo, Perú</td>
-                        <td>Activo</td>
-                        <td>
-                            <button class="action-btn edit-btn" aria-label="Editar"><i class="fas fa-edit"></i></button>
-                            <button class="action-btn delete-btn" aria-label="Eliminar"><i class="fas fa-trash-alt"></i></button>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
+            <section class="admin-table">
+                <div class="admin-table__container">
+                    <table class="admin-table__table">
+                        <thead class="admin-table__head">
+                            <tr class="admin-table__row">
+                                <th class="admin-table__cell">ID</th>
+                                <th class="admin-table__cell">Nombre</th>
+                                <th class="admin-table__cell">Tipo</th>
+                                <th class="admin-table__cell">Ubicación</th>
+                                <th class="admin-table__cell">Estado</th>
+                                <th class="admin-table__cell">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody class="admin-table__body">
+                            <tr class="admin-table__row">
+                                <td class="admin-table__cell">101</td>
+                                <td class="admin-table__cell">Catarata El Velo de la Novia</td>
+                                <td class="admin-table__cell">Naturaleza</td>
+                                <td class="admin-table__cell">Tarma, Perú</td>
+                                <td class="admin-table__cell">Activo</td>
+                                <td class="admin-table__cell admin-table__actions">
+                                    <button class="admin-table__action-btn admin-table__action-btn--edit" aria-label="Editar">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="admin-table__action-btn admin-table__action-btn--delete" aria-label="Eliminar">
+                                        <i class="fas fa-trash-alt"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr class="admin-table__row">
+                                <td class="admin-table__cell">102</td>
+                                <td class="admin-table__cell">Bosque de Pinos</td>
+                                <td class="admin-table__cell">Aventura</td>
+                                <td class="admin-table__cell">Huancayo, Perú</td>
+                                <td class="admin-table__cell">Activo</td>
+                                <td class="admin-table__cell admin-table__actions">
+                                    <button class="admin-table__action-btn admin-table__action-btn--edit" aria-label="Editar">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="admin-table__action-btn admin-table__action-btn--delete" aria-label="Eliminar">
+                                        <i class="fas fa-trash-alt"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+        <div class="modal-overlay" style="display: none;">
+            <div class="modal">
+                <button class="modal__close-btn" aria-label="Cerrar"><i class="fas fa-times"></i></button>
+                <h3 class="modal__title">Crear Nuevo Atractivo</h3>
+                <form class="modal-form">
+                    <div class="modal-form__group">
+                        <label for="atractivo-nombre" class="modal-form__label">Nombre</label>
+                        <input type="text" id="atractivo-nombre" class="modal-form__input" required>
+                    </div>
+
+                    <div class="modal-form__group">
+                        <label for="atractivo-descripcion" class="modal-form__label">Descripción</label>
+                        <textarea id="atractivo-descripcion" rows="4" class="modal-form__textarea"></textarea>
+                    </div>
+                    
+                    <div class="modal-form__group">
+                        <label for="atractivo-tipo" class="modal-form__label">Tipo</label>
+                        <select id="atractivo-tipo" class="modal-form__select">
+                            <option value="naturaleza">Naturaleza</option>
+                            <option value="cultura">Cultura</option>
+                            <option value="aventura">Aventura</option>
+                        </select>
+                    </div>
+
+                    <div class="modal-form__group">
+                        <label for="atractivo-ubicacion" class="modal-form__label">Ubicación</label>
+                        <input type="text" id="atractivo-ubicacion" class="modal-form__input" placeholder="Ej: Tarma, Perú">
+                    </div>
+                    
+                    <div class="modal-form__group modal-form__group--file-upload">
+                        <label class="modal-form__label">Galería de Imágenes</label>
+                        <div class="modal-form__previews">
+                            <div class="modal-form__placeholder"><i class="fas fa-plus"></i></div>
+                        </div>
+                        <input type="file" id="image-upload" multiple hidden class="modal-form__file-input">
+                        <label for="image-upload" class="modal-form__upload-btn">Subir imágenes</label>
+                        <div class="modal-form__progress-bar">
+                            <div class="modal-form__progress" style="width: 0%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="modal-form__group">
+                        <label for="atractivo-estado" class="modal-form__label">Estado</label>
+                        <select id="atractivo-estado" class="modal-form__select">
+                            <option value="activo">Activo</option>
+                            <option value="inactivo">Inactivo</option>
+                            <option value="pendiente">Pendiente</option>
+                        </select>
+                    </div>
+                    
+                    <div class="modal-form__actions">
+                        <button type="submit" class="modal-form__btn modal-form__btn--submit">
+                            <i class="fas fa-save"></i> Guardar
+                        </button>
+                        <button type="button" class="modal-form__btn modal-form__btn--cancel">Cancelar</button>
+                    </div>
+                </form>
+            </div>
         </div>
     </div>
-
-    <div class="modal-overlay" style="display: none;">
-        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="form-title">
-            <button class="modal-close-btn"><i class="fas fa-times"></i></button>
-            <h3 id="form-title">Crear Nuevo Atractivo</h3>
-            <form class="atractivo-form">
-                <div class="form-group">
-                    <label for="atractivo-nombre">Nombre</label>
-                    <input type="text" id="atractivo-nombre" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="atractivo-descripcion">Descripción</label>
-                    <textarea id="atractivo-descripcion" rows="4"></textarea>
-                </div>
-                
-                <div class="form-group">
-                    <label for="atractivo-tipo">Tipo</label>
-                    <select id="atractivo-tipo">
-                        <option value="naturaleza">Naturaleza</option>
-                        <option value="cultura">Cultura</option>
-                        <option value="aventura">Aventura</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label for="atractivo-ubicacion">Ubicación</label>
-                    <input type="text" id="atractivo-ubicacion" placeholder="Ej: Tarma, Perú">
-                </div>
-                
-                <div class="form-group file-upload-group">
-                    <label>Galería de Imágenes</label>
-                    <div class="image-previews">
-                        <div class="image-placeholder"><i class="fas fa-plus"></i></div>
-                    </div>
-                    <input type="file" id="image-upload" multiple hidden>
-                    <label for="image-upload" class="upload-btn">Subir imágenes</label>
-                    <div class="upload-progress-bar">
-                        <div class="progress" style="width: 0%;"></div>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label for="atractivo-estado">Estado</label>
-                    <select id="atractivo-estado">
-                        <option value="activo">Activo</option>
-                        <option value="inactivo">Inactivo</option>
-                        <option value="pendiente">Pendiente</option>
-                    </select>
-                </div>
-                
-                <div class="form-actions">
-                    <button type="submit" class="submit-form-btn"><i class="fas fa-save"></i> Guardar</button>
-                    <button type="button" class="cancel-form-btn">Cancelar</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
 </body>
 </html>
