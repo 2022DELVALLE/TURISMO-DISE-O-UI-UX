@@ -8,13 +8,18 @@
     --shadow-color: rgba(0, 0, 0, 0.1);
 }
 
-body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    background-color: var(--bg-color);
-    margin: 0;
-    padding-left: var(--panel-width); /* Espacio para el panel lateral */
-}
+/* * Estilos globales para la página, NO parte del componente.
+ * body {
+ * font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+ * background-color: var(--bg-color);
+ * margin: 0;
+ * padding-left: var(--panel-width);
+ * }
+*/
 
+/* ============================================== */
+/* Bloque: filters-panel                          */
+/* ============================================== */
 .filters-panel {
     position: fixed;
     top: 0;
@@ -28,7 +33,7 @@ body {
     overflow-y: auto;
 }
 
-.panel-header {
+.filters-panel__header {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -37,12 +42,12 @@ body {
     margin-bottom: 20px;
 }
 
-.panel-header h3 {
+.filters-panel__title {
     margin: 0;
     color: var(--text-color);
 }
 
-.clear-filters-btn {
+.filters-panel__btn--clear {
     background: transparent;
     border: none;
     color: var(--primary-color);
@@ -51,42 +56,39 @@ body {
     font-size: 0.9em;
 }
 
-.filter-group {
+.filters-panel__group {
     margin-bottom: 25px;
 }
 
-.filter-title {
+.filters-panel__group-title {
     font-size: 1.1em;
     font-weight: 600;
     color: #555;
     margin-bottom: 15px;
 }
 
-.filter-title i {
+.filters-panel__group-title i {
     margin-right: 8px;
     color: var(--primary-color);
 }
 
-.filter-options {
+.filters-panel__options {
     display: flex;
     flex-direction: column;
     gap: 10px;
 }
 
-/* Estilo para los Checkboxes */
-.checkbox-container {
+/* Elementos de Checkbox */
+.filters-panel__checkbox-container {
     display: block;
     position: relative;
     padding-left: 35px;
     cursor: pointer;
-    -webkit-user-select: none;
-    -moz-user-select: none;
-    -ms-user-select: none;
     user-select: none;
     color: var(--text-color);
 }
 
-.checkbox-container input {
+.filters-panel__checkbox-container input {
     position: absolute;
     opacity: 0;
     cursor: pointer;
@@ -94,7 +96,7 @@ body {
     width: 0;
 }
 
-.checkmark {
+.filters-panel__checkmark {
     position: absolute;
     top: 0;
     left: 0;
@@ -102,23 +104,24 @@ body {
     width: 20px;
     background-color: #eee;
     border-radius: 4px;
+    transition: background-color 0.2s ease;
 }
 
-.checkbox-container input:checked ~ .checkmark {
+.filters-panel__checkbox-container input:checked ~ .filters-panel__checkmark {
     background-color: var(--primary-color);
 }
 
-.checkmark:after {
+.filters-panel__checkmark:after {
     content: "";
     position: absolute;
     display: none;
 }
 
-.checkbox-container input:checked ~ .checkmark:after {
+.filters-panel__checkbox-container input:checked ~ .filters-panel__checkmark:after {
     display: block;
 }
 
-.checkbox-container .checkmark:after {
+.filters-panel__checkbox-container .filters-panel__checkmark:after {
     left: 7px;
     top: 4px;
     width: 5px;
@@ -128,27 +131,24 @@ body {
     transform: rotate(45deg);
 }
 
-/* Estilo para los Sliders */
-.slider-container {
+/* Elementos de Slider */
+.filters-panel__slider-wrapper {
     position: relative;
     padding: 0 10px;
 }
 
-.filter-slider {
+.filters-panel__slider {
     width: 100%;
     height: 5px;
     background: var(--border-color);
     outline: none;
     opacity: 0.7;
     transition: opacity .2s;
+    appearance: none;
+    cursor: pointer;
 }
 
-.filter-slider:hover {
-    opacity: 1;
-}
-
-.filter-slider::-webkit-slider-thumb {
-    -webkit-appearance: none;
+.filters-panel__slider::-webkit-slider-thumb {
     appearance: none;
     width: 20px;
     height: 20px;
@@ -158,7 +158,7 @@ body {
     border: 2px solid white;
 }
 
-.slider-tooltip {
+.filters-panel__slider-tooltip {
     position: absolute;
     bottom: -25px;
     left: 50%;
@@ -172,35 +172,35 @@ body {
     transition: opacity 0.2s;
 }
 
-.filter-slider:hover + .slider-tooltip {
+.filters-panel__slider:hover + .filters-panel__slider-tooltip {
     opacity: 1;
 }
 
-/* Estilo para los Toggles */
-.toggle-options {
+/* Elementos de Toggle */
+.filters-panel__options--toggles {
     gap: 15px;
 }
 
-.toggle-container {
+.filters-panel__toggle-wrapper {
     display: flex;
     align-items: center;
     gap: 10px;
 }
 
-.toggle-switch {
+.filters-panel__toggle-switch {
     position: relative;
     display: inline-block;
     width: 45px;
     height: 25px;
 }
 
-.toggle-switch input {
+.filters-panel__toggle-switch input {
     opacity: 0;
     width: 0;
     height: 0;
 }
 
-.slider {
+.filters-panel__toggle-slider {
     position: absolute;
     cursor: pointer;
     top: 0;
@@ -209,9 +209,10 @@ body {
     bottom: 0;
     background-color: var(--border-color);
     transition: .4s;
+    border-radius: 25px;
 }
 
-.slider:before {
+.filters-panel__toggle-slider:before {
     position: absolute;
     content: "";
     height: 17px;
@@ -220,32 +221,26 @@ body {
     bottom: 4px;
     background-color: white;
     transition: .4s;
-}
-
-input:checked + .slider {
-    background-color: var(--primary-color);
-}
-
-input:checked + .slider:before {
-    transform: translateX(18px);
-}
-
-.slider.round {
-    border-radius: 25px;
-}
-
-.slider.round:before {
     border-radius: 50%;
 }
 
-.panel-actions {
+.filters-panel__toggle-switch input:checked + .filters-panel__toggle-slider {
+    background-color: var(--primary-color);
+}
+
+.filters-panel__toggle-switch input:checked + .filters-panel__toggle-slider:before {
+    transform: translateX(18px);
+}
+
+/* Acciones del panel */
+.filters-panel__actions {
     margin-top: 30px;
     border-top: 1px solid var(--border-color);
     padding-top: 20px;
     text-align: center;
 }
 
-.apply-btn {
+.filters-panel__btn--apply {
     width: 100%;
     padding: 12px;
     background-color: var(--primary-color);
@@ -258,6 +253,6 @@ input:checked + .slider:before {
     transition: background-color 0.2s ease;
 }
 
-.apply-btn:hover {
+.filters-panel__btn--apply:hover {
     background-color: #5c6bc0;
 }

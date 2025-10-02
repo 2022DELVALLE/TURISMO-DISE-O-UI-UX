@@ -9,13 +9,13 @@
 </head>
 <body>
 
-    <div class="modal-overlay">
-        <div class="ticket-modal" role="dialog" aria-modal="true" aria-labelledby="ticket-modal-title">
-            <button class="modal-close-btn" aria-label="Cerrar modal"><i class="fas fa-times"></i></button>
-            <div class="modal-content">
+    <div class="ticket-modal-app__overlay">
+        <div class="ticket-modal-app" role="dialog" aria-modal="true" aria-labelledby="ticket-modal-title">
+            <button class="ticket-modal-app__close-btn" aria-label="Cerrar modal"><i class="fas fa-times"></i></button>
+            <div class="ticket-modal-app__content">
                 <h3 id="ticket-modal-title">Crear un Ticket de Soporte</h3>
-                <form class="ticket-form">
-                    <div class="form-group">
+                <form class="ticket-modal-app__form">
+                    <div class="ticket-modal-app__form-group">
                         <label for="issue-type">Tipo de problema</label>
                         <select id="issue-type">
                             <option value="tecnico">Problema técnico</option>
@@ -25,7 +25,7 @@
                         </select>
                     </div>
 
-                    <div class="form-group">
+                    <div class="ticket-modal-app__form-group">
                         <label for="priority">Prioridad</label>
                         <select id="priority">
                             <option value="media">Media</option>
@@ -34,29 +34,29 @@
                         </select>
                     </div>
 
-                    <div class="form-group">
+                    <div class="ticket-modal-app__form-group">
                         <label for="description">Descripción</label>
                         <textarea id="description" placeholder="Describe tu problema con detalle..." rows="4"></textarea>
                     </div>
 
-                    <div class="form-group file-upload">
-                        <label for="attachments" class="file-label">
+                    <div class="ticket-modal-app__form-group ticket-modal-app__file-upload">
+                        <label for="attachments" class="ticket-modal-app__file-label">
                             <i class="fas fa-paperclip"></i> Adjuntar archivos
                         </label>
                         <input type="file" id="attachments" multiple hidden>
-                        <span class="file-name-display">Ningún archivo seleccionado</span>
+                        <span class="ticket-modal-app__file-name-display">Ningún archivo seleccionado</span>
                     </div>
 
-                    <button type="submit" class="submit-ticket-btn">Enviar Ticket</button>
+                    <button type="submit" class="ticket-modal-app__submit-btn">Enviar Ticket</button>
                 </form>
             </div>
         </div>
     </div>
 
-    <div class="ticket-list-container">
+    <div class="ticket-table-app">
         <h2>Tickets de Soporte</h2>
-        <div class="list-controls">
-            <div class="filter-group">
+        <div class="ticket-table-app__controls">
+            <div class="ticket-table-app__filter-group">
                 <label for="status-filter">Estado:</label>
                 <select id="status-filter">
                     <option value="all">Todos</option>
@@ -67,12 +67,12 @@
             </div>
         </div>
 
-        <div class="table-responsive">
-            <table class="tickets-table">
+        <div class="ticket-table-app__table-responsive">
+            <table class="ticket-table-app__table">
                 <thead>
                     <tr>
-                        <th class="sortable" data-sort="id">ID <i class="fas fa-sort"></i></th>
-                        <th class="sortable" data-sort="subject">Asunto <i class="fas fa-sort"></i></th>
+                        <th class="ticket-table-app__sortable" data-sort="id">ID <i class="fas fa-sort"></i></th>
+                        <th class="ticket-table-app__sortable" data-sort="subject">Asunto <i class="fas fa-sort"></i></th>
                         <th>Prioridad</th>
                         <th>Estado</th>
                         <th>Asignado a</th>
@@ -81,51 +81,51 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr class="ticket-row">
+                    <tr class="ticket-table-app__row">
                         <td>#7543</td>
                         <td>Problema de login</td>
-                        <td><span class="priority-badge high">Alta</span></td>
-                        <td><span class="status-badge open">Abierto</span></td>
+                        <td><span class="ticket-table-app__priority-badge ticket-table-app__priority-badge--high">Alta</span></td>
+                        <td><span class="ticket-table-app__status-badge ticket-table-app__status-badge--open">Abierto</span></td>
                         <td>
-                            <select class="agent-assign">
+                            <select class="ticket-table-app__agent-assign">
                                 <option value="" selected>Sin asignar</option>
                                 <option value="1">Agente 1</option>
                                 <option value="2">Agente 2</option>
                             </select>
                         </td>
                         <td>2025-09-08</td>
-                        <td><button class="view-ticket-btn" aria-label="Ver detalles"><i class="fas fa-eye"></i></button></td>
+                        <td><button class="ticket-table-app__view-btn" aria-label="Ver detalles"><i class="fas fa-eye"></i></button></td>
                     </tr>
-                    <tr class="ticket-row expanded">
+                    <tr class="ticket-table-app__row ticket-table-app__row--expanded">
                         <td colspan="7">
-                            <div class="ticket-interactions">
-                                <div class="interaction-message user-message">
+                            <div class="ticket-table-app__interactions">
+                                <div class="ticket-table-app__message ticket-table-app__message--user">
                                     <p>Hola, no puedo acceder a mi cuenta, el botón no funciona. He intentado varias veces.</p>
                                 </div>
-                                <div class="interaction-message agent-message">
+                                <div class="ticket-table-app__message ticket-table-app__message--agent">
                                     <p>Hola, gracias por contactarnos. ¿Puedes enviarnos una captura de pantalla del error?</p>
                                 </div>
-                                <div class="interaction-reply">
+                                <div class="ticket-table-app__reply-area">
                                     <input type="text" placeholder="Escribe una respuesta...">
                                     <button><i class="fas fa-paper-plane"></i></button>
                                 </div>
                             </div>
                         </td>
                     </tr>
-                    <tr class="ticket-row">
+                    <tr class="ticket-table-app__row">
                         <td>#7542</td>
                         <td>Error en itinerario guardado</td>
-                        <td><span class="priority-badge medium">Media</span></td>
-                        <td><span class="status-badge pending">Pendiente</span></td>
+                        <td><span class="ticket-table-app__priority-badge ticket-table-app__priority-badge--medium">Media</span></td>
+                        <td><span class="ticket-table-app__status-badge ticket-table-app__status-badge--pending">Pendiente</span></td>
                         <td>
-                            <select class="agent-assign">
+                            <select class="ticket-table-app__agent-assign">
                                 <option value="" selected>Sin asignar</option>
                                 <option value="1">Agente 1</option>
                                 <option value="2">Agente 2</option>
                             </select>
                         </td>
                         <td>2025-09-07</td>
-                        <td><button class="view-ticket-btn" aria-label="Ver detalles"><i class="fas fa-eye"></i></button></td>
+                        <td><button class="ticket-table-app__view-btn" aria-label="Ver detalles"><i class="fas fa-eye"></i></button></td>
                     </tr>
                 </tbody>
             </table>

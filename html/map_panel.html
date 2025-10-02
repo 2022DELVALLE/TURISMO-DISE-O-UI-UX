@@ -9,41 +9,41 @@
 </head>
 <body>
 
-    <div class="map-panel-container">
-        <div class="map-container">
+    <div class="map-panel">
+        <div class="map-panel__container">
             <img src="https://via.placeholder.com/1200x800.png?text=Mapa+Interactivo+de+Recursos" alt="Mapa de la región con puntos de interés.">
         </div>
 
-        <button class="map-btn my-location-btn" aria-label="Mi ubicación">
+        <button class="map-panel__btn map-panel__btn--location" aria-label="Mi ubicación">
             <i class="fas fa-crosshairs"></i>
         </button>
 
-        <div class="map-controls zoom-controls">
-            <button class="map-btn zoom-in-btn" aria-label="Acercar"><i class="fas fa-plus"></i></button>
-            <button class="map-btn zoom-out-btn" aria-label="Alejar"><i class="fas fa-minus"></i></button>
+        <div class="map-panel__controls map-panel__controls--zoom">
+            <button class="map-panel__btn map-panel__btn--zoom-in" aria-label="Acercar"><i class="fas fa-plus"></i></button>
+            <button class="map-panel__btn map-panel__btn--zoom-out" aria-label="Alejar"><i class="fas fa-minus"></i></button>
         </div>
 
-        <div class="map-legend">
-            <h4>Tipos de recursos</h4>
-            <ul>
-                <li><span class="legend-icon naturaleza"></span> Naturaleza</li>
-                <li><span class="legend-icon aventura"></span> Aventura</li>
-                <li><span class="legend-icon cultura"></span> Cultura</li>
+        <div class="map-panel__legend">
+            <h4 class="map-panel__legend-title">Tipos de recursos</h4>
+            <ul class="map-panel__legend-list">
+                <li class="map-panel__legend-item"><span class="map-panel__legend-icon map-panel__legend-icon--nature"></span> Naturaleza</li>
+                <li class="map-panel__legend-item"><span class="map-panel__legend-icon map-panel__legend-icon--adventure"></span> Aventura</li>
+                <li class="map-panel__legend-item"><span class="map-panel__legend-icon map-panel__legend-icon--culture"></span> Cultura</li>
             </ul>
         </div>
 
-        <div class="map-marker is-selected">
+        <div class="map-panel__marker map-panel__marker--selected">
             <i class="fas fa-map-marker-alt"></i>
-            <div class="marker-pulse"></div>
+            <div class="map-panel__marker-pulse"></div>
         </div>
 
-        <div class="map-marker map-cluster">
+        <div class="map-panel__marker map-panel__marker--cluster">
             <span>5+</span>
         </div>
         
         <div class="sr-only">
-            <h2>Lista de recursos en el mapa</h2>
-            <ul>
+            <h2 class="sr-only__title">Lista de recursos en el mapa</h2>
+            <ul class="sr-only__list">
                 <li>Catarata El Velo de la Novia, ubicada en Tarma, Perú.</li>
                 <li>Laguna de Paca, ubicada en Jauja, Perú.</li>
                 <li>Bosque de Pinos, ubicado en Huancayo, Perú.</li>

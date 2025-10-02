@@ -9,64 +9,67 @@
 </head>
 <body>
 
-    <div class="modal-overlay">
-        <div class="modal-container" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-            <button class="modal-close-btn" aria-label="Cerrar modal"><i class="fas fa-times"></i></button>
+    <div class="modal__overlay">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <button class="modal__close-btn" aria-label="Cerrar modal"><i class="fas fa-times"></i></button>
 
-            <div class="modal-content">
-                <div class="gallery-carousel">
-                    <div class="carousel-item active"><img src="https://via.placeholder.com/800x600.png" alt="Imagen 1 de la Catarata"></div>
-                    <div class="carousel-item"><img src="https://via.placeholder.com/800x600.png" alt="Imagen 2 del entorno"></div>
-                    <div class="carousel-item"><img src="https://via.placeholder.com/800x600.png" alt="Imagen 3 del sendero"></div>
-                    <button class="carousel-btn prev-btn"><i class="fas fa-chevron-left"></i></button>
-                    <button class="carousel-btn next-btn"><i class="fas fa-chevron-right"></i></button>
-                    <div class="carousel-dots">
-                        <span class="dot active"></span>
-                        <span class="dot"></span>
-                        <span class="dot"></span>
+            <div class="modal__content">
+                <div class="gallery">
+                    <div class="gallery__carousel">
+                        <div class="gallery__item gallery__item--active"><img src="https://via.placeholder.com/800x600.png" alt="Imagen 1 de la Catarata"></div>
+                        <div class="gallery__item"><img src="https://via.placeholder.com/800x600.png" alt="Imagen 2 del entorno"></div>
+                        <div class="gallery__item"><img src="https://via.placeholder.com/800x600.png" alt="Imagen 3 del sendero"></div>
+                        <button class="gallery__nav-btn gallery__nav-btn--prev"><i class="fas fa-chevron-left"></i></button>
+                        <button class="gallery__nav-btn gallery__nav-btn--next"><i class="fas fa-chevron-right"></i></button>
+                        <div class="gallery__dots">
+                            <span class="gallery__dot gallery__dot--active"></span>
+                            <span class="gallery__dot"></span>
+                            <span class="gallery__dot"></span>
+                        </div>
                     </div>
                 </div>
 
-                <div class="detail-info">
-                    <h2 id="modal-title">Catarata El Velo de la Novia</h2>
-                    <div class="info-section">
-                        <h4>Descripción</h4>
-                        <p class="description-text">Una impresionante caída de agua de 120 metros que se asemeja a un velo de novia. El entorno está rodeado de densa vegetación y es el lugar ideal para el avistamiento de aves y la relajación en contacto con la naturaleza.
-                        <span class="read-more">Ver más</span></p>
+                <div class="detail">
+                    <h2 class="detail__title" id="modal-title">Catarata El Velo de la Novia</h2>
+                    
+                    <div class="detail__section">
+                        <h4 class="detail__section-title">Descripción</h4>
+                        <p class="detail__description">Una impresionante caída de agua de 120 metros que se asemeja a un velo de novia. El entorno está rodeado de densa vegetación y es el lugar ideal para el avistamiento de aves y la relajación en contacto con la naturaleza.
+                        <span class="detail__read-more">Ver más</span></p>
                     </div>
 
-                    <div class="action-buttons-group">
-                        <button class="action-btn" aria-label="Añadir al itinerario"><i class="fas fa-route"></i> Añadir a itinerario</button>
-                        <button class="action-btn" aria-label="Contactar"><i class="fas fa-phone"></i> Contactar prestador</button>
+                    <div class="detail__actions">
+                        <button class="detail__btn detail__btn--itinerary" aria-label="Añadir al itinerario"><i class="fas fa-route"></i> Añadir a itinerario</button>
+                        <button class="detail__btn detail__btn--contact" aria-label="Contactar"><i class="fas fa-phone"></i> Contactar prestador</button>
                     </div>
 
-                    <div class="info-section">
-                        <h4>Información clave</h4>
-                        <ul class="key-info-list">
-                            <li><i class="fas fa-clock"></i> Horario: 8:00 AM - 5:00 PM</li>
-                            <li><i class="fas fa-map-marker-alt"></i> Ubicación: Tarma, Perú</li>
-                            <li><i class="fas fa-ticket-alt"></i> Entrada: S/ 10.00</li>
+                    <div class="detail__section">
+                        <h4 class="detail__section-title">Información clave</h4>
+                        <ul class="detail__list">
+                            <li class="detail__list-item"><i class="fas fa-clock"></i> Horario: 8:00 AM - 5:00 PM</li>
+                            <li class="detail__list-item"><i class="fas fa-map-marker-alt"></i> Ubicación: Tarma, Perú</li>
+                            <li class="detail__list-item"><i class="fas fa-ticket-alt"></i> Entrada: S/ 10.00</li>
                         </ul>
                     </div>
 
-                    <div class="info-section">
-                        <h4>Ubicación</h4>
-                        <div class="map-placeholder">
+                    <div class="detail__section">
+                        <h4 class="detail__section-title">Ubicación</h4>
+                        <div class="detail__map-placeholder">
                             <img src="https://via.placeholder.com/600x400.png?text=Mapa+de+ubicacion" alt="Mapa de la ubicación del recurso">
                         </div>
                     </div>
 
-                    <div class="reviews-section">
-                        <h4>Reseñas y Calificación</h4>
-                        <div class="review-summary">
-                            <span class="review-rating"><i class="fas fa-star"></i> 4.5</span>
+                    <div class="detail__section detail__section--reviews">
+                        <h4 class="detail__section-title">Reseñas y Calificación</h4>
+                        <div class="detail__review-summary">
+                            <span class="detail__review-rating"><i class="fas fa-star"></i> 4.5</span>
                             <p>Basado en 1200 reseñas</p>
                         </div>
-                        <ul class="reviews-list">
-                            <li>"Un lugar mágico, recomendado para familias." <span class="reviewer-name">- Juan P.</span></li>
-                            <li>"El sendero es muy bonito, vale la pena la caminata." <span class="reviewer-name">- Ana R.</span></li>
+                        <ul class="detail__reviews-list">
+                            <li class="detail__review-item">"Un lugar mágico, recomendado para familias." <span class="detail__reviewer-name">- Juan P.</span></li>
+                            <li class="detail__review-item">"El sendero es muy bonito, vale la pena la caminata." <span class="detail__reviewer-name">- Ana R.</span></li>
                         </ul>
-                        <button class="action-btn write-review-btn"><i class="fas fa-pen"></i> Escribir una reseña</button>
+                        <button class="detail__btn detail__btn--review" aria-label="Escribir una reseña"><i class="fas fa-pen"></i> Escribir una reseña</button>
                     </div>
 
                 </div>

@@ -7,16 +7,21 @@
     --shadow-color: rgba(0, 0, 0, 0.1);
 }
 
-body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    background-color: var(--bg-color);
-    padding: 40px 20px;
-    margin: 0;
-    display: flex;
-    justify-content: center;
-}
+/* * Estilos globales para la página, NO parte del componente.
+ * body {
+ * font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+ * background-color: var(--bg-color);
+ * padding: 40px 20px;
+ * margin: 0;
+ * display: flex;
+ * justify-content: center;
+ * }
+*/
 
-.feedback-widget-container {
+/* ============================================== */
+/* Bloque: feedback-widget                        */
+/* ============================================== */
+.feedback-widget {
     width: 100%;
     max-width: 500px;
     background-color: var(--widget-bg-color);
@@ -26,42 +31,43 @@ body {
     text-align: center;
 }
 
-h3 {
+.feedback-widget__title {
     margin: 0 0 5px;
     font-size: 1.5em;
     color: var(--text-color);
 }
 
-p {
+.feedback-widget__text {
     margin: 0 0 20px;
     color: #666;
 }
 
-/* Estrellas de valoración */
-.rating-stars {
+.feedback-widget__rating {
     display: flex;
     justify-content: center;
     margin-bottom: 25px;
     font-size: 2em;
-    color: var(--border-color); /* Color por defecto */
+    color: var(--border-color);
 }
 
-.star {
+/* Elemento: Estrella */
+.feedback-widget__star {
     cursor: pointer;
     transition: color 0.2s ease, transform 0.2s ease;
 }
 
-.star:hover,
-.star:hover ~ .star {
+.feedback-widget__star:hover,
+.feedback-widget__star:hover ~ .feedback-widget__star {
     color: gold;
 }
 
-.star.filled {
+/* Modificador: Estrella llena */
+.feedback-widget__star--filled {
     color: gold;
 }
 
-/* Microinteracción: animación al llenar las estrellas */
-.star.filled.pop-animation {
+/* Animación al llenar las estrellas */
+.feedback-widget__star--filled.pop-animation {
     animation: star-pop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
@@ -71,7 +77,8 @@ p {
     100% { transform: scale(1); }
 }
 
-.feedback-comment {
+/* Elemento: Comentario */
+.feedback-widget__comment {
     width: 100%;
     height: 120px;
     border: 1px solid var(--border-color);
@@ -85,12 +92,13 @@ p {
     transition: border-color 0.2s ease;
 }
 
-.feedback-comment:focus {
+.feedback-widget__comment:focus {
     outline: none;
     border-color: var(--primary-color);
 }
 
-.submit-feedback-btn {
+/* Elemento: Botón */
+.feedback-widget__btn {
     width: 100%;
     padding: 15px;
     background-color: var(--primary-color);
@@ -103,13 +111,13 @@ p {
     transition: background-color 0.2s ease;
 }
 
-.submit-feedback-btn:hover {
+.feedback-widget__btn:hover {
     background-color: #5c6bc0;
 }
 
-/* Snackbar de confirmación */
-.feedback-snackbar {
-    display: none; /* Oculto por defecto */
+/* Elemento: Snackbar de confirmación */
+.feedback-widget__snackbar {
+    display: none;
     position: fixed;
     bottom: 20px;
     left: 50%;
@@ -122,13 +130,14 @@ p {
     animation: fade-in-up 0.5s ease-out;
 }
 
-.feedback-snackbar.show {
+/* Modificador: Mostrar snackbar */
+.feedback-widget__snackbar--show {
     display: flex;
     align-items: center;
     gap: 10px;
 }
 
-.feedback-snackbar i {
+.feedback-widget__snackbar i {
     font-size: 1.2em;
 }
 

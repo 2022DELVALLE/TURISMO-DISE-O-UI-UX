@@ -10,83 +10,89 @@
 <body>
 
     <div class="itinerary-builder">
-        <div class="builder-toolbar">
-            <h1 class="itinerary-title">Itinerario: Viaje a Tarma</h1>
-            <div class="toolbar-actions">
-                <button class="toolbar-btn save-btn"><i class="fas fa-save"></i> Guardar</button>
-                <button class="toolbar-btn share-btn"><i class="fas fa-share-alt"></i> Compartir</button>
-                <button class="toolbar-btn optimize-btn"><i class="fas fa-magic"></i> Optimizar ruta</button>
+        <div class="itinerary-builder__toolbar">
+            <h1 class="itinerary-builder__title">Itinerario: Viaje a Tarma</h1>
+            <div class="itinerary-builder__toolbar-actions">
+                <button class="itinerary-builder__toolbar-btn itinerary-builder__toolbar-btn--save">
+                    <i class="fas fa-save"></i> Guardar
+                </button>
+                <button class="itinerary-builder__toolbar-btn itinerary-builder__toolbar-btn--share">
+                    <i class="fas fa-share-alt"></i> Compartir
+                </button>
+                <button class="itinerary-builder__toolbar-btn itinerary-builder__toolbar-btn--optimize">
+                    <i class="fas fa-magic"></i> Optimizar ruta
+                </button>
             </div>
         </div>
 
-        <div class="editor-main-container">
-            <aside class="resources-panel">
-                <h3>Recursos Disponibles</h3>
-                <div class="resource-card draggable" draggable="true">
+        <div class="itinerary-builder__main-container">
+            <aside class="itinerary-builder__resources-panel">
+                <h3 class="itinerary-builder__panel-title">Recursos Disponibles</h3>
+                <div class="itinerary-builder__resource-card" draggable="true">
                     <img src="https://via.placeholder.com/50x50.png" alt="Catarata El Velo de la Novia">
-                    <div class="resource-info">
-                        <h5>Catarata El Velo de la Novia</h5>
-                        <p>Naturaleza</p>
+                    <div class="itinerary-builder__resource-info">
+                        <h5 class="itinerary-builder__resource-name">Catarata El Velo de la Novia</h5>
+                        <p class="itinerary-builder__resource-type">Naturaleza</p>
                     </div>
                 </div>
-                <div class="resource-card draggable" draggable="true">
+                <div class="itinerary-builder__resource-card" draggable="true">
                     <img src="https://via.placeholder.com/50x50.png" alt="Bosque de Pinos">
-                    <div class="resource-info">
-                        <h5>Bosque de Pinos</h5>
-                        <p>Aventura</p>
+                    <div class="itinerary-builder__resource-info">
+                        <h5 class="itinerary-builder__resource-name">Bosque de Pinos</h5>
+                        <p class="itinerary-builder__resource-type">Aventura</p>
                     </div>
                 </div>
-                <div class="resource-card draggable" draggable="true">
+                <div class="itinerary-builder__resource-card" draggable="true">
                     <img src="https://via.placeholder.com/50x50.png" alt="Restaurante La Cabaña">
-                    <div class="resource-info">
-                        <h5>Restaurante La Cabaña</h5>
-                        <p>Comida</p>
+                    <div class="itinerary-builder__resource-info">
+                        <h5 class="itinerary-builder__resource-name">Restaurante La Cabaña</h5>
+                        <p class="itinerary-builder__resource-type">Comida</p>
                     </div>
                 </div>
             </aside>
 
-            <div class="itinerary-timeline">
-                <div class="day-card-container active-day" data-day="1">
-                    <div class="day-header">
-                        <h3>Día 1</h3>
-                        <p class="day-date">Lunes, 21 de Octubre</p>
+            <div class="itinerary-builder__timeline">
+                <div class="itinerary-builder__day-card" data-day="1">
+                    <div class="itinerary-builder__day-header">
+                        <h3 class="itinerary-builder__day-title">Día 1</h3>
+                        <p class="itinerary-builder__day-date">Lunes, 21 de Octubre</p>
                     </div>
-                    <div class="droppable-area">
-                        <div class="itinerary-item" draggable="true">
+                    <div class="itinerary-builder__droppable-area">
+                        <div class="itinerary-builder__item" draggable="true">
                             <i class="fas fa-sort-alt"></i>
-                            <span class="item-time">9:00 AM</span>
-                            <div class="item-content">
+                            <span class="itinerary-builder__item-time">9:00 AM</span>
+                            <div class="itinerary-builder__item-content">
                                 <img src="https://via.placeholder.com/40x40.png" alt="Bosque de Pinos">
-                                <div class="item-details">
-                                    <h4>Bosque de Pinos</h4>
-                                    <p class="item-note">Llevar agua y protector solar.</p>
+                                <div class="itinerary-builder__item-details">
+                                    <h4 class="itinerary-builder__item-name">Bosque de Pinos</h4>
+                                    <p class="itinerary-builder__item-note">Llevar agua y protector solar.</p>
                                 </div>
                             </div>
                         </div>
-                        <div class="itinerary-item" draggable="true">
+                        <div class="itinerary-builder__item" draggable="true">
                             <i class="fas fa-sort-alt"></i>
-                            <span class="item-time">1:00 PM</span>
-                            <div class="item-content">
+                            <span class="itinerary-builder__item-time">1:00 PM</span>
+                            <div class="itinerary-builder__item-content">
                                 <img src="https://via.placeholder.com/40x40.png" alt="Restaurante La Cabaña">
-                                <div class="item-details">
-                                    <h4>Restaurante La Cabaña</h4>
-                                    <p class="item-note">Almuerzo.</p>
+                                <div class="itinerary-builder__item-details">
+                                    <h4 class="itinerary-builder__item-name">Restaurante La Cabaña</h4>
+                                    <p class="itinerary-builder__item-note">Almuerzo.</p>
                                 </div>
                             </div>
                         </div>
-                        <div class="drop-placeholder">
+                        <div class="itinerary-builder__drop-placeholder">
                             Arrastra un recurso aquí
                         </div>
                     </div>
                 </div>
                 
-                <div class="day-card-container" data-day="2">
-                    <div class="day-header">
-                        <h3>Día 2</h3>
-                        <p class="day-date">Martes, 22 de Octubre</p>
+                <div class="itinerary-builder__day-card" data-day="2">
+                    <div class="itinerary-builder__day-header">
+                        <h3 class="itinerary-builder__day-title">Día 2</h3>
+                        <p class="itinerary-builder__day-date">Martes, 22 de Octubre</p>
                     </div>
-                    <div class="droppable-area">
-                        <div class="drop-placeholder">
+                    <div class="itinerary-builder__droppable-area">
+                        <div class="itinerary-builder__drop-placeholder">
                             Arrastra un recurso aquí
                         </div>
                     </div>

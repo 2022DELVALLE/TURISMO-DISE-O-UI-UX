@@ -3,29 +3,64 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Iniciar Sesión</title>
-    <link rel="stylesheet" href="/styles/login.css">
+    <title>Formulario de Login</title>
+    <link rel="stylesheet" href="/styles/login_form2.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 </head>
 <body>
 
-    <div class="login-container">
-        <div class="login-image">
-            <img src="/Image/login.png" alt="Ilustración de seguridad y acceso">
-        </div>
-        
-        <div class="login-form-wrapper">
-            <form class="login-form">
-                <h2>Iniciar Sesión</h2>
-                <div class="form-group">
-                    <input type="email" id="email" name="email" placeholder="Email" required>
-                </div>
-                <div class="form-group">
-                    <input type="password" id="password" name="password" placeholder="Contraseña" required>
+    <div class="login-app">
+        <div class="login-app__card">
+            <div class="login-app__header">
+                <img src="https://via.placeholder.com/100x100.png?text=Logo" alt="Logo de la empresa" class="login-app__logo">
+                <h2 class="login-app__title">Iniciar Sesión</h2>
+            </div>
+            
+            <form class="login-app__form">
+                <!-- Grupo de correo electrónico -->
+                <div class="login-app__form-group">
+                    <label for="email" class="sr-only">Correo electrónico</label>
+                    <div class="login-app__input-with-icon">
+                        <i class="fas fa-user"></i>
+                        <input type="email" id="email" name="email" placeholder="Correo electrónico" required aria-describedby="email-error">
+                    </div>
+                    <div id="email-error" class="login-app__error-message" aria-live="polite"></div>
                 </div>
                 
-                <button type="submit" class="login-button">Iniciar Sesión</button>
+                <!-- Grupo de contraseña -->
+                <div class="login-app__form-group">
+                    <label for="password" class="sr-only">Contraseña</label>
+                    <div class="login-app__input-with-icon">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" name="password" placeholder="Contraseña" required minlength="8" aria-describedby="password-error">
+                        <button type="button" class="login-app__toggle-password" aria-label="Mostrar contraseña"><i class="fas fa-eye-slash"></i></button>
+                    </div>
+                    <div id="password-error" class="login-app__error-message" aria-live="polite"></div>
+                </div>
+
+                <div class="login-app__form-options">
+                    <div class="login-app__checkbox-container">
+                        <input type="checkbox" id="remember-me" name="remember-me">
+                        <label for="remember-me">Recordarme</label>
+                    </div>
+                    <a href="#" class="login-app__link login-app__link--forgot-password">Olvidé mi contraseña</a>
+                </div>
+
+                <button type="submit" class="login-app__btn login-app__btn--submit" aria-label="Ingresar al sistema">
+                    Ingresar
+                    <span class="login-app__spinner" style="display: none;"></span>
+                </button>
             </form>
+
+            <div class="login-app__footer">
+                <p>¿No tienes una cuenta? <a href="#" class="login-app__link login-app__link--register">Regístrate</a></p>
+            </div>
         </div>
+    </div>
+
+    <div class="login-app__toast login-app__toast--error" role="alert" aria-live="assertive" style="display: none;">
+        <i class="fas fa-exclamation-circle"></i>
+        <span>Credenciales inválidas. Inténtalo de nuevo.</span>
     </div>
 
 </body>

@@ -7,20 +7,25 @@
     --shadow-color: rgba(0, 0, 0, 0.1);
 }
 
-body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    background-color: var(--bg-color);
-    margin: 0;
-}
+/* * Estilos globales para la página, NO parte del componente.
+ * body {
+ * font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+ * background-color: var(--bg-color);
+ * margin: 0;
+ * }
+*/
 
+/* ============================================== */
+/* Bloque: itinerary-builder                      */
+/* ============================================== */
 .itinerary-builder {
     display: flex;
     flex-direction: column;
     height: 100vh;
 }
 
-/* Barra de herramientas */
-.builder-toolbar {
+/* Elementos de la barra de herramientas */
+.itinerary-builder__toolbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -30,18 +35,18 @@ body {
     z-index: 10;
 }
 
-.itinerary-title {
+.itinerary-builder__title {
     margin: 0;
     font-size: 1.5em;
     color: var(--primary-color);
 }
 
-.toolbar-actions {
+.itinerary-builder__toolbar-actions {
     display: flex;
     gap: 10px;
 }
 
-.toolbar-btn {
+.itinerary-builder__toolbar-btn {
     background-color: transparent;
     border: 1px solid var(--border-color);
     border-radius: 20px;
@@ -52,36 +57,36 @@ body {
     transition: all 0.2s ease;
 }
 
-.toolbar-btn:hover {
+.itinerary-builder__toolbar-btn:hover {
     background-color: var(--primary-color);
     color: white;
     border-color: var(--primary-color);
 }
 
-.toolbar-btn i {
+.itinerary-builder__toolbar-btn i {
     margin-right: 5px;
 }
 
-/* Contenedor principal */
-.editor-main-container {
+/* Contenedor principal del editor */
+.itinerary-builder__main-container {
     display: grid;
     grid-template-columns: 300px 1fr;
     height: 100%;
 }
 
-/* Panel de recursos (izquierda) */
-.resources-panel {
+/* Panel de recursos */
+.itinerary-builder__resources-panel {
     background-color: #f0f2f5;
     padding: 20px;
     box-shadow: 1px 0 5px var(--shadow-color);
     overflow-y: auto;
 }
 
-.resources-panel h3 {
+.itinerary-builder__panel-title {
     margin-top: 0;
 }
 
-.resource-card {
+.itinerary-builder__resource-card {
     display: flex;
     align-items: center;
     background-color: var(--panel-bg-color);
@@ -93,11 +98,11 @@ body {
     transition: transform 0.2s ease;
 }
 
-.resource-card:active {
+.itinerary-builder__resource-card:active {
     cursor: grabbing;
 }
 
-.resource-card img {
+.itinerary-builder__resource-card img {
     width: 50px;
     height: 50px;
     object-fit: cover;
@@ -105,25 +110,29 @@ body {
     margin-right: 15px;
 }
 
-.resource-info h5 {
+.itinerary-builder__resource-info {
+    flex: 1;
+}
+
+.itinerary-builder__resource-name {
     margin: 0 0 5px;
 }
 
-.resource-info p {
+.itinerary-builder__resource-type {
     margin: 0;
     font-size: 0.8em;
     color: #888;
 }
 
-/* Timeline del itinerario (derecha) */
-.itinerary-timeline {
+/* Timeline del itinerario */
+.itinerary-builder__timeline {
     display: flex;
     gap: 20px;
     padding: 20px;
     overflow-x: auto;
 }
 
-.day-card-container {
+.itinerary-builder__day-card {
     min-width: 350px;
     max-width: 400px;
     background-color: var(--panel-bg-color);
@@ -135,17 +144,34 @@ body {
     margin-bottom: 20px;
 }
 
-.day-header h3 {
+.itinerary-builder__day-header {
+    margin-bottom: 15px;
+}
+
+.itinerary-builder__day-title {
     margin: 0;
     font-size: 1.4em;
 }
 
-.day-header p {
-    margin: 5px 0 15px;
+.itinerary-builder__day-date {
+    margin: 5px 0 0;
     color: #888;
 }
 
-.itinerary-item {
+.itinerary-builder__droppable-area {
+    min-height: 100px;
+    padding: 10px;
+    border: 2px dashed #ccc;
+    border-radius: 8px;
+    transition: background-color 0.2s ease;
+}
+
+.itinerary-builder__droppable-area.drag-over {
+    background-color: rgba(63, 81, 181, 0.1);
+    border-color: var(--primary-color);
+}
+
+.itinerary-builder__item {
     background-color: #f7f9fc;
     border: 1px dashed var(--border-color);
     border-radius: 8px;
@@ -155,68 +181,54 @@ body {
     align-items: center;
     position: relative;
     cursor: grab;
+    gap: 10px;
 }
 
-.itinerary-item:active {
+.itinerary-builder__item:active {
     cursor: grabbing;
 }
 
-.item-time {
+.itinerary-builder__item-time {
     font-weight: bold;
     color: var(--primary-color);
     min-width: 60px;
-    margin-right: 10px;
 }
 
-.item-content {
+.itinerary-builder__item-content {
     display: flex;
     align-items: center;
     gap: 10px;
 }
 
-.item-content img {
+.itinerary-builder__item-content img {
     width: 40px;
     height: 40px;
     object-fit: cover;
     border-radius: 4px;
 }
 
-.item-details h4, .item-details p {
+.itinerary-builder__item-details h4, 
+.itinerary-builder__item-details p {
     margin: 0;
 }
 
-/* Placeholder para "drop" */
-.droppable-area {
-    min-height: 100px;
-    padding: 10px;
-    border: 2px dashed #ccc;
-    border-radius: 8px;
-    transition: background-color 0.2s ease;
-}
-
-.droppable-area.drag-over {
-    background-color: rgba(63, 81, 181, 0.1);
-    border-color: var(--primary-color);
-}
-
-.drop-placeholder {
+.itinerary-builder__drop-placeholder {
     text-align: center;
     color: #999;
     padding: 20px;
 }
 
-/* Estilo para el elemento que se está arrastrando */
-.itinerary-item.is-dragging {
+.itinerary-builder__item--is-dragging {
     opacity: 0.5;
 }
 
 /* Responsividad */
 @media (max-width: 768px) {
-    .editor-main-container {
+    .itinerary-builder__main-container {
         grid-template-columns: 1fr;
     }
 
-    .resources-panel {
+    .itinerary-builder__resources-panel {
         width: 100%;
         height: auto;
         padding-bottom: 0;
@@ -224,7 +236,7 @@ body {
         border-bottom: 1px solid var(--border-color);
     }
 
-    .itinerary-timeline {
+    .itinerary-builder__timeline {
         flex-direction: column;
         overflow-x: hidden;
     }

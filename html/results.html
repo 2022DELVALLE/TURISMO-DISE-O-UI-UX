@@ -9,51 +9,51 @@
 </head>
 <body>
 
-    <div class="results-container">
-        <div class="results-controls">
-            <div class="filter-chips">
-                <span class="active-filter">Cataratas</span>
-                <span class="active-filter">Apto para niños</span>
+    <div class="results-list-app">
+        <div class="results-list-app__controls">
+            <div class="results-list-app__filters">
+                <span class="results-list-app__chip results-list-app__chip--active">Cataratas</span>
+                <span class="results-list-app__chip results-list-app__chip--active">Apto para niños</span>
             </div>
-            <div class="sort-and-view">
-                <select class="sort-by">
+            <div class="results-list-app__sort-and-view">
+                <select class="results-list-app__sort-select">
                     <option value="relevance">Relevancia</option>
                     <option value="rating">Mejor valorado</option>
                     <option value="distance">Distancia</option>
                 </select>
-                <div class="view-toggle">
-                    <button class="view-btn active" aria-label="Vista de cuadrícula"><i class="fas fa-th-large"></i></button>
-                    <button class="view-btn" aria-label="Vista de lista"><i class="fas fa-list"></i></button>
-                    <button class="view-btn" aria-label="Vista de mapa"><i class="fas fa-map"></i></button>
+                <div class="results-list-app__view-toggle">
+                    <button class="results-list-app__view-btn results-list-app__view-btn--active" aria-label="Vista de cuadrícula"><i class="fas fa-th-large"></i></button>
+                    <button class="results-list-app__view-btn" aria-label="Vista de lista"><i class="fas fa-list"></i></button>
+                    <button class="results-list-app__view-btn" aria-label="Vista de mapa"><i class="fas fa-map"></i></button>
                 </div>
             </div>
         </div>
 
-        <div class="results-grid skeleton-grid">
-            <div class="result-card skeleton-card"></div>
-            <div class="result-card skeleton-card"></div>
-            <div class="result-card skeleton-card"></div>
+        <div class="results-list-app__grid results-list-app__grid--loading">
+            <div class="results-list-app__card results-list-app__card--skeleton"></div>
+            <div class="results-list-app__card results-list-app__card--skeleton"></div>
+            <div class="results-list-app__card results-list-app__card--skeleton"></div>
         </div>
 
-        <div class="results-grid">
-            <div class="result-card">
-                <div class="card-image-wrapper">
+        <div class="results-list-app__grid">
+            <div class="results-list-app__card">
+                <div class="results-list-app__image-wrapper">
                     <img src="/Image/login.png" alt="Imagen del recurso">
                 </div>
-                <div class="card-content">
-                    <h3 class="card-title">Catarata El Velo de la Novia</h3>
-                    <p class="card-location"><i class="fas fa-map-marker-alt"></i> Tarma, Perú</p>
-                    <div class="card-info">
-                        <span class="card-rating"><i class="fas fa-star"></i> 4.5</span>
-                        <span class="card-type">Naturaleza</span>
+                <div class="results-list-app__card-content">
+                    <h3 class="results-list-app__card-title">Catarata El Velo de la Novia</h3>
+                    <p class="results-list-app__card-location"><i class="fas fa-map-marker-alt"></i> Tarma, Perú</p>
+                    <div class="results-list-app__card-info">
+                        <span class="results-list-app__card-rating"><i class="fas fa-star"></i> 4.5</span>
+                        <span class="results-list-app__card-type">Naturaleza</span>
                     </div>
                 </div>
-                <button class="favorite-button" aria-label="Añadir a favoritos"><i class="far fa-heart"></i></button>
+                <button class="results-list-app__favorite-btn" aria-label="Añadir a favoritos"><i class="far fa-heart"></i></button>
             </div>
-            </div>
+        </div>
 
-        <div class="pagination">
-            <button class="load-more-btn">Cargar más resultados</button>
+        <div class="results-list-app__pagination">
+            <button class="results-list-app__load-more-btn">Cargar más resultados</button>
         </div>
     </div>
 </body>

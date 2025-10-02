@@ -10,17 +10,19 @@
     --shadow-color: rgba(0, 0, 0, 0.1);
 }
 
-body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    background-color: var(--bg-color);
-    margin: 0;
-    padding: 20px;
-}
+/* * Estilos globales para la página, NO parte del componente.
+ * body {
+ * font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+ * background-color: var(--bg-color);
+ * margin: 0;
+ * padding: 20px;
+ * }
+*/
 
 /* ============================================== */
-/* Estilos para el Modal de Ticket       */
+/* Bloque: ticket-modal-app                       */
 /* ============================================== */
-.modal-overlay {
+.ticket-modal-app__overlay {
     position: fixed;
     top: 0;
     left: 0;
@@ -33,7 +35,7 @@ body {
     z-index: 1000;
 }
 
-.ticket-modal {
+.ticket-modal-app {
     background-color: var(--modal-bg-color);
     border-radius: 12px;
     box-shadow: 0 5px 20px var(--shadow-color);
@@ -43,7 +45,7 @@ body {
     padding: 30px;
 }
 
-.modal-close-btn {
+.ticket-modal-app__close-btn {
     position: absolute;
     top: 15px;
     right: 15px;
@@ -54,24 +56,25 @@ body {
     color: #888;
 }
 
-.modal-content h3 {
+.ticket-modal-app__content h3 {
     text-align: center;
     color: var(--primary-color);
     margin-bottom: 25px;
 }
 
-.ticket-form .form-group {
+.ticket-modal-app__form-group {
     margin-bottom: 20px;
 }
 
-.form-group label {
+.ticket-modal-app__form-group label {
     display: block;
     margin-bottom: 8px;
     font-weight: bold;
     color: #555;
 }
 
-.form-group select, .form-group textarea {
+.ticket-modal-app__form-group select, 
+.ticket-modal-app__form-group textarea {
     width: 100%;
     padding: 10px;
     border: 1px solid var(--border-color);
@@ -80,13 +83,13 @@ body {
     font-size: 1em;
 }
 
-.file-upload {
+.ticket-modal-app__file-upload {
     display: flex;
     align-items: center;
     gap: 15px;
 }
 
-.file-label {
+.ticket-modal-app__file-label {
     background-color: #eee;
     padding: 10px 15px;
     border-radius: 20px;
@@ -94,11 +97,11 @@ body {
     font-weight: normal;
 }
 
-.file-label i {
+.ticket-modal-app__file-label i {
     margin-right: 8px;
 }
 
-.submit-ticket-btn {
+.ticket-modal-app__submit-btn {
     width: 100%;
     padding: 12px;
     background-color: var(--primary-color);
@@ -111,38 +114,39 @@ body {
     transition: background-color 0.2s ease;
 }
 
-.submit-ticket-btn:hover {
+.ticket-modal-app__submit-btn:hover {
     background-color: #5c6bc0;
 }
 
+
 /* ============================================== */
-/* Estilos para la Tabla de Tickets      */
+/* Bloque: ticket-table-app                       */
 /* ============================================== */
-.ticket-list-container {
+.ticket-table-app {
     max-width: 1200px;
     margin: 0 auto;
 }
 
-h2 {
+.ticket-table-app h2 {
     color: var(--primary-color);
     margin-bottom: 20px;
 }
 
-.list-controls {
+.ticket-table-app__controls {
     margin-bottom: 20px;
 }
 
-.filter-group select {
+.ticket-table-app__filter-group select {
     padding: 8px 12px;
     border-radius: 8px;
     border: 1px solid var(--border-color);
 }
 
-.table-responsive {
+.ticket-table-app__table-responsive {
     overflow-x: auto;
 }
 
-.tickets-table {
+.ticket-table-app__table {
     width: 100%;
     border-collapse: collapse;
     background-color: var(--table-bg-color);
@@ -151,33 +155,35 @@ h2 {
     overflow: hidden;
 }
 
-.tickets-table th, .tickets-table td {
+.ticket-table-app__table th, 
+.ticket-table-app__table td {
     padding: 15px;
     text-align: left;
     border-bottom: 1px solid #f0f0f0;
 }
 
-.tickets-table th {
+.ticket-table-app__table th {
     background-color: var(--bg-color);
     font-weight: bold;
     color: #555;
 }
 
-.tickets-table tr:hover {
+.ticket-table-app__table tr:hover {
     background-color: #f9f9f9;
 }
 
-.sortable {
+.ticket-table-app__sortable {
     cursor: pointer;
 }
 
-.sortable i {
+.ticket-table-app__sortable i {
     margin-left: 5px;
     font-size: 0.8em;
     color: #999;
 }
 
-.priority-badge, .status-badge {
+.ticket-table-app__priority-badge, 
+.ticket-table-app__status-badge {
     padding: 5px 10px;
     border-radius: 15px;
     font-size: 0.8em;
@@ -185,21 +191,21 @@ h2 {
     color: white;
 }
 
-.priority-badge.high { background-color: var(--danger-color); }
-.priority-badge.medium { background-color: var(--warning-color); }
-.priority-badge.low { background-color: var(--success-color); }
+.ticket-table-app__priority-badge--high { background-color: var(--danger-color); }
+.ticket-table-app__priority-badge--medium { background-color: var(--warning-color); }
+.ticket-table-app__priority-badge--low { background-color: var(--success-color); }
 
-.status-badge.open { background-color: var(--success-color); }
-.status-badge.pending { background-color: var(--warning-color); }
-.status-badge.closed { background-color: #757575; }
+.ticket-table-app__status-badge--open { background-color: var(--success-color); }
+.ticket-table-app__status-badge--pending { background-color: var(--warning-color); }
+.ticket-table-app__status-badge--closed { background-color: #757575; }
 
-.agent-assign {
+.ticket-table-app__agent-assign {
     padding: 6px;
     border-radius: 8px;
     border: 1px solid var(--border-color);
 }
 
-.view-ticket-btn {
+.ticket-table-app__view-btn {
     background: transparent;
     border: none;
     color: var(--primary-color);
@@ -208,39 +214,39 @@ h2 {
 }
 
 /* Fila expandida de interacciones */
-.ticket-row.expanded > td {
+.ticket-table-app__row--expanded > td {
     padding: 0;
     border-bottom: none;
 }
 
-.ticket-interactions {
+.ticket-table-app__interactions {
     padding: 20px;
     background-color: #fdfdfd;
 }
 
-.interaction-message {
+.ticket-table-app__message {
     padding: 10px;
     border-radius: 10px;
     max-width: 80%;
     margin-bottom: 10px;
 }
 
-.user-message {
+.ticket-table-app__message--user {
     background-color: #dcf8c6;
     margin-left: auto;
 }
 
-.agent-message {
+.ticket-table-app__message--agent {
     background-color: #f1f0f0;
 }
 
-.interaction-reply {
+.ticket-table-app__reply-area {
     display: flex;
     gap: 10px;
     margin-top: 15px;
 }
 
-.interaction-reply input {
+.ticket-table-app__reply-area input {
     flex-grow: 1;
     border: 1px solid var(--border-color);
     border-radius: 20px;

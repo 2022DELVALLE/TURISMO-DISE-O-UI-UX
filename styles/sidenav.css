@@ -10,20 +10,23 @@
     --badge-color: var(--primary-color);
 }
 
-body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    background-color: var(--bg-color);
-    margin: 0;
-    padding-left: var(--nav-width); /* Espacio para el menú persistente */
-    transition: padding-left 0.3s ease;
-}
+/* * Estilos globales para la página, NO parte del componente.
+ * body {
+ * font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+ * background-color: var(--bg-color);
+ * margin: 0;
+ * padding-left: var(--nav-width);
+ * transition: padding-left 0.3s ease;
+ * }
+ * * body.nav-collapsed {
+ * padding-left: var(--nav-width-collapsed);
+ * }
+*/
 
-/* Estado colapsado del body (controlado con JS) */
-body.nav-collapsed {
-    padding-left: var(--nav-width-collapsed);
-}
-
-.side-nav {
+/* ============================================== */
+/* Bloque: side-nav-app                           */
+/* ============================================== */
+.side-nav-app {
     position: fixed;
     top: 0;
     left: 0;
@@ -35,18 +38,18 @@ body.nav-collapsed {
     z-index: 999;
 }
 
-.side-nav .nav-content {
+.side-nav-app__content {
     display: flex;
     flex-direction: column;
     height: 100%;
 }
 
 /* Estado colapsado del menú (controlado con JS) */
-.side-nav.collapsed {
+.side-nav-app--collapsed {
     width: var(--nav-width-collapsed);
 }
 
-.nav-header {
+.side-nav-app__header {
     display: flex;
     align-items: center;
     padding: 20px;
@@ -54,36 +57,36 @@ body.nav-collapsed {
     padding-right: 15px;
 }
 
-.nav-title {
+.side-nav-app__title {
     font-size: 1.2em;
     font-weight: bold;
     color: var(--text-color);
     transition: opacity 0.3s ease;
 }
 
-.side-nav.collapsed .nav-title {
+.side-nav-app--collapsed .side-nav-app__title {
     opacity: 0;
     visibility: hidden;
     width: 0;
 }
 
-.toggle-btn {
+.side-nav-app__toggle-btn {
     font-size: 1.5em;
     cursor: pointer;
     color: var(--text-color);
 }
 
-.nav-links {
+.side-nav-app__links {
     list-style: none;
     padding: 0;
     margin: 0;
 }
 
-.nav-item {
+.side-nav-app__item {
     margin: 10px 0;
 }
 
-.nav-item a {
+.side-nav-app__link {
     display: flex;
     align-items: center;
     padding: 12px 20px;
@@ -93,39 +96,40 @@ body.nav-collapsed {
     transition: all 0.3s ease;
 }
 
-.nav-item a:hover {
+.side-nav-app__link:hover {
     background-color: var(--active-bg-color);
     color: var(--primary-color);
 }
 
-.nav-item i {
+.side-nav-app__link i {
     font-size: 1.2em;
     min-width: 40px;
 }
 
-.nav-label {
+.side-nav-app__label {
     opacity: 1;
     transition: opacity 0.3s ease;
 }
 
-.side-nav.collapsed .nav-label {
+.side-nav-app--collapsed .side-nav-app__label {
     opacity: 0;
     visibility: hidden;
 }
 
 /* Indicador de sección activa */
-.nav-item.active a {
+.side-nav-app__item--active .side-nav-app__link {
     background-color: var(--active-bg-color);
     color: var(--primary-color);
     border-left: 4px solid var(--active-border-color);
 }
 
-.nav-item.active a i, .nav-item.active a span {
+.side-nav-app__item--active .side-nav-app__link i, 
+.side-nav-app__item--active .side-nav-app__link span {
     color: var(--primary-color);
 }
 
 /* Estilo para los badges */
-.badge {
+.side-nav-app__badge {
     background-color: var(--badge-color);
     color: white;
     font-size: 0.7em;
@@ -141,25 +145,21 @@ body.nav-collapsed {
 
 /* Estado off-canvas para móviles */
 @media (max-width: 768px) {
-    body {
-        padding-left: 0;
-    }
-    
-    .side-nav {
+    .side-nav-app {
         width: var(--nav-width);
         transform: translateX(-100%);
         box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
     }
     
-    .side-nav.is-open {
+    .side-nav-app--is-open {
         transform: translateX(0);
     }
     
-    .nav-header {
+    .side-nav-app__header {
         justify-content: flex-end;
     }
     
-    .nav-title {
+    .side-nav-app__title {
         display: none;
     }
 }

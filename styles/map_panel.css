@@ -5,21 +5,26 @@
     --shadow-color: rgba(0, 0, 0, 0.2);
 }
 
-body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    margin: 0;
-    overflow: hidden;
-    height: 100vh;
-}
+/* * Estilos globales para la página, NO parte del componente.
+ * body {
+ * font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+ * margin: 0;
+ * overflow: hidden;
+ * height: 100vh;
+ * }
+*/
 
-.map-panel-container {
+/* ============================================== */
+/* Bloque: map-panel                              */
+/* ============================================== */
+.map-panel {
     position: relative;
     width: 100%;
     height: 100vh;
 }
 
 /* Contenedor del mapa y placeholder */
-.map-container {
+.map-panel__container {
     width: 100%;
     height: 100%;
     position: absolute;
@@ -27,14 +32,14 @@ body {
     left: 0;
 }
 
-.map-container img {
+.map-panel__container img {
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
 
 /* Estilo para todos los botones del mapa */
-.map-btn {
+.map-panel__btn {
     background-color: var(--btn-bg-color);
     border: none;
     box-shadow: 0 2px 5px var(--shadow-color);
@@ -50,18 +55,18 @@ body {
     transition: all 0.2s ease;
 }
 
-.map-btn:hover {
+.map-panel__btn:hover {
     background-color: #eee;
 }
 
 /* Controles de ubicación y zoom */
-.my-location-btn {
+.map-panel__btn--location {
     position: absolute;
     bottom: 20px;
     right: 20px;
 }
 
-.zoom-controls {
+.map-panel__controls--zoom {
     position: absolute;
     bottom: 80px;
     right: 20px;
@@ -71,7 +76,7 @@ body {
 }
 
 /* Leyenda del mapa */
-.map-legend {
+.map-panel__legend {
     position: absolute;
     top: 20px;
     left: 20px;
@@ -81,36 +86,36 @@ body {
     box-shadow: 0 2px 5px var(--shadow-color);
 }
 
-.map-legend h4 {
+.map-panel__legend-title {
     margin: 0 0 10px;
     color: var(--text-color);
 }
 
-.map-legend ul {
+.map-panel__legend-list {
     list-style: none;
     padding: 0;
     margin: 0;
 }
 
-.map-legend li {
+.map-panel__legend-item {
     display: flex;
     align-items: center;
     margin-bottom: 5px;
 }
 
-.legend-icon {
+.map-panel__legend-icon {
     width: 15px;
     height: 15px;
     border-radius: 50%;
     margin-right: 10px;
 }
 
-.legend-icon.naturaleza { background-color: #2e7d32; }
-.legend-icon.aventura { background-color: #fbc02d; }
-.legend-icon.cultura { background-color: #6a1b9a; }
+.map-panel__legend-icon--nature { background-color: #2e7d32; }
+.map-panel__legend-icon--adventure { background-color: #fbc02d; }
+.map-panel__legend-icon--culture { background-color: #6a1b9a; }
 
 /* Marcadores y Clusters */
-.map-marker {
+.map-panel__marker {
     position: absolute;
     top: 50%;
     left: 50%;
@@ -120,7 +125,7 @@ body {
     cursor: pointer;
 }
 
-.map-cluster {
+.map-panel__marker--cluster {
     background-color: var(--primary-color);
     color: white;
     font-size: 1em;
@@ -130,7 +135,7 @@ body {
 }
 
 /* Efecto de pulso para el marcador seleccionado */
-.map-marker.is-selected {
+.map-panel__marker--selected {
     z-index: 10;
     color: #f44336;
     animation: pulse 1.5s infinite;
@@ -157,7 +162,7 @@ body {
 
 /* Responsividad */
 @media (max-width: 768px) {
-    .map-legend {
+    .map-panel__legend {
         top: 10px;
         left: 10px;
         padding: 10px;

@@ -9,41 +9,42 @@
 </head>
 <body>
 
-    <div class="search-container">
-        <div class="search-bar-wrapper">
+    <div class="smart-search-app">
+        <div class="smart-search-app__wrapper">
             <input 
                 type="text" 
-                class="search-input" 
+                class="smart-search-app__input" 
                 placeholder="Busca: ‘cataratas aptas para niños cerca de Tarma’" 
                 aria-autocomplete="list" 
                 role="combobox" 
                 aria-haspopup="listbox" 
                 aria-expanded="false"
+                aria-controls="suggestions-list"
             >
-            <div class="search-controls">
-                <button class="voice-btn" aria-label="Búsqueda por voz">
+            <div class="smart-search-app__controls">
+                <button class="smart-search-app__btn smart-search-app__btn--voice" aria-label="Búsqueda por voz">
                     <i class="fas fa-microphone"></i>
                 </button>
-                <button class="search-btn" aria-label="Buscar">
+                <button class="smart-search-app__btn smart-search-app__btn--search" aria-label="Buscar">
                     <i class="fas fa-search"></i>
                 </button>
-                <div class="loading-spinner"></div>
+                <div class="smart-search-app__spinner"></div>
             </div>
         </div>
 
-        <div class="suggestions-dropdown" role="listbox">
-            <ul class="suggestions-list">
-                <li role="option">Cataratas cerca de <b>Tarma</b></li>
-                <li role="option">Lugares turísticos en <b>Huaraz</b></li>
-                <li role="option">Restaurantes de comida criolla</li>
+        <div class="smart-search-app__suggestions" role="listbox" id="suggestions-list">
+            <ul class="smart-search-app__suggestions-list">
+                <li role="option" id="suggestion-1">Cataratas cerca de <b>Tarma</b></li>
+                <li role="option" id="suggestion-2">Lugares turísticos en <b>Huaraz</b></li>
+                <li role="option" id="suggestion-3">Restaurantes de comida criolla</li>
             </ul>
         </div>
         
-        <div class="empty-state">
+        <div class="smart-search-app__empty-state">
             <p>No se encontraron resultados para tu búsqueda.</p>
-            <div class="empty-state-cta">
-                <button>Ver lugares populares</button>
-                <button>Reintentar la búsqueda</button>
+            <div class="smart-search-app__empty-cta">
+                <button class="smart-search-app__cta-btn">Ver lugares populares</button>
+                <button class="smart-search-app__cta-btn">Reintentar la búsqueda</button>
             </div>
         </div>
     </div>

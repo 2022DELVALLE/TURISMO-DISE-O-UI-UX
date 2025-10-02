@@ -8,25 +8,32 @@
     --shadow-color: rgba(0, 0, 0, 0.15);
 }
 
-body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    background-color: var(--bg-color);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    margin: 0;
-}
+/* * Estilos globales para la página, NO parte del componente.
+ * body {
+ * font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+ * background-color: var(--bg-color);
+ * display: flex;
+ * justify-content: center;
+ * align-items: center;
+ * min-height: 100vh;
+ * margin: 0;
+ * }
+*/
 
-/* Contenedor principal y tarjeta */
-.login-container {
+/* ============================================== */
+/* Bloque: login-app                              */
+/* ============================================== */
+
+/* Contenedor principal */
+.login-app {
     width: 100%;
     max-width: 400px;
     padding: 20px;
     box-sizing: border-box;
 }
 
-.login-card {
+/* Tarjeta del login */
+.login-app__card {
     background-color: var(--card-bg-color);
     border-radius: 12px;
     box-shadow: 0 8px 25px var(--shadow-color);
@@ -35,40 +42,40 @@ body {
 }
 
 /* Header y logo */
-.login-header {
+.login-app__header {
     margin-bottom: 30px;
 }
 
-.login-logo {
+.login-app__logo {
     width: 80px;
     height: 80px;
     margin-bottom: 15px;
     border-radius: 50%;
 }
 
-h2 {
+.login-app__title {
     margin: 0;
     font-size: 1.8em;
     color: var(--text-color);
 }
 
 /* Formulario */
-.login-form {
+.login-app__form {
     display: flex;
     flex-direction: column;
     gap: 20px;
 }
 
-.form-group {
+.login-app__form-group {
     position: relative;
     text-align: left;
 }
 
-.input-with-icon {
+.login-app__input-with-icon {
     position: relative;
 }
 
-.input-with-icon i {
+.login-app__input-with-icon i {
     position: absolute;
     left: 15px;
     top: 50%;
@@ -77,7 +84,7 @@ h2 {
     font-size: 1.1em;
 }
 
-.input-with-icon input {
+.login-app__input-with-icon input {
     width: 100%;
     padding: 15px 15px 15px 45px;
     border: 1px solid var(--border-color);
@@ -87,13 +94,13 @@ h2 {
     transition: all 0.2s ease;
 }
 
-.input-with-icon input:focus {
+.login-app__input-with-icon input:focus {
     outline: none;
     border-color: var(--primary-color);
     box-shadow: 0 0 0 3px rgba(63, 81, 181, 0.2);
 }
 
-.input-with-icon .toggle-password {
+.login-app__toggle-password {
     position: absolute;
     right: 15px;
     top: 50%;
@@ -107,19 +114,19 @@ h2 {
 }
 
 /* Estados visuales */
-.form-group.has-error .input-with-icon input {
+.login-app__form-group.has-error .login-app__input-with-icon input {
     border-color: var(--error-color);
     animation: shake 0.5s;
 }
 
-.error-message {
+.login-app__error-message {
     color: var(--error-color);
     font-size: 0.85em;
     margin-top: 5px;
     display: none;
 }
 
-.form-group.has-error .error-message {
+.login-app__form-group.has-error .login-app__error-message {
     display: block;
 }
 
@@ -130,30 +137,30 @@ h2 {
 }
 
 /* Opciones del formulario */
-.form-options {
+.login-app__form-options {
     display: flex;
     justify-content: space-between;
     align-items: center;
     font-size: 0.9em;
 }
 
-.checkbox-container {
+.login-app__checkbox-container {
     display: flex;
     align-items: center;
     gap: 8px;
 }
 
-.forgot-password-link {
+.login-app__link {
     color: var(--primary-color);
     text-decoration: none;
 }
 
-.forgot-password-link:hover {
+.login-app__link:hover {
     text-decoration: underline;
 }
 
 /* Botón de Ingresar */
-.login-btn {
+.login-app__btn--submit {
     width: 100%;
     padding: 15px;
     background-color: var(--primary-color);
@@ -165,19 +172,22 @@ h2 {
     cursor: pointer;
     transition: background-color 0.2s ease;
     position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
-.login-btn:hover:not(:disabled) {
+.login-app__btn--submit:hover:not(:disabled) {
     background-color: #5c6bc0;
 }
 
-.login-btn:disabled {
+.login-app__btn--submit:disabled {
     background-color: #aaa;
     cursor: not-allowed;
 }
 
 /* Spinner de carga */
-.spinner {
+.login-app__spinner {
     display: inline-block;
     width: 20px;
     height: 20px;
@@ -194,22 +204,13 @@ h2 {
 }
 
 /* Footer del formulario */
-.login-footer {
+.login-app__footer {
     margin-top: 25px;
     font-size: 0.9em;
 }
 
-.login-footer a {
-    color: var(--primary-color);
-    text-decoration: none;
-}
-
-.login-footer a:hover {
-    text-decoration: underline;
-}
-
 /* Toast de error */
-.toast {
+.login-app__toast {
     position: fixed;
     bottom: 20px;
     left: 50%;
@@ -225,6 +226,7 @@ h2 {
     z-index: 1000;
 }
 
+/* Clase para ocultar visualmente pero mantener en lectores de pantalla */
 .sr-only {
     position: absolute;
     width: 1px;

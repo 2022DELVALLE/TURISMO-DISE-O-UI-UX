@@ -5,19 +5,27 @@
     --bg-color: #fff;
     --border-color: #ddd;
     --icon-size: 24px;
-    --body-bg-color: #f0f2f5; /* Variable añadida para el color de fondo del body */
+    --body-bg-color: #f0f2f5;
 }
 
-/* Estilos de base (mobile-first) */
-body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    background-color: var(--body-bg-color); /* Usamos la variable para mayor consistencia */
-    margin: 0;
-    overflow-y: scroll;
-}
+/* * Estilos globales para la página, NO parte del componente.
+ * body {
+ * font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+ * background-color: var(--body-bg-color);
+ * margin: 0;
+ * overflow-y: scroll;
+ * }
+ *
+ * main {
+ * padding-top: 80px;
+ * text-align: center;
+ * }
+*/
 
-/* Encabezado */
-.top-header {
+/* ============================================== */
+/* Bloque: main-header                            */
+/* ============================================== */
+.main-header {
     width: 100%;
     height: var(--header-height);
     background-color: var(--bg-color);
@@ -33,15 +41,21 @@ body {
     transition: all 0.3s ease-in-out;
 }
 
-.header-left,
-.header-center,
-.header-right {
+.main-header__left,
+.main-header__center,
+.main-header__right {
     display: flex;
     align-items: center;
     gap: 10px;
 }
 
-.logo {
+.main-header__menu-icon {
+    font-size: var(--icon-size);
+    color: var(--text-color);
+    cursor: pointer;
+}
+
+.main-header__logo {
     font-size: 1.2em;
     font-weight: bold;
     color: var(--primary-color);
@@ -49,43 +63,43 @@ body {
 }
 
 /* Búsqueda */
-.search-shortcut {
-    display: none; /* Se oculta en móviles por defecto */
+.main-header__search-shortcut {
+    display: none;
 }
 
 /* Íconos y Avatar */
-.header-right {
+.main-header__right {
     position: relative;
-    gap: 15px; /* Mantener la consistencia en el espaciado */
+    gap: 15px;
 }
 
-.icon-wrapper {
+.main-header__icon-wrapper {
     position: relative;
     cursor: pointer;
     font-size: 20px;
     color: var(--text-color);
 }
 
-.avatar {
+.main-header__avatar {
     width: 35px;
     height: 35px;
     border-radius: 50%;
     cursor: pointer;
 }
 
-.badge {
+.main-header__badge {
     position: absolute;
     top: -3px;
     right: -8px;
     background-color: var(--primary-color);
-    color: var(--white); /* Uso de una variable si existe, si no, mantenerlo */
+    color: white;
     font-size: 0.6em;
     padding: 2px 5px;
     border-radius: 50%;
 }
 
 /* Menús desplegables */
-.dropdown-menu {
+.main-header__dropdown-menu {
     position: absolute;
     top: calc(100% + 10px);
     right: 0;
@@ -101,75 +115,85 @@ body {
     transition: opacity 120ms ease-in-out, visibility 120ms ease-in-out, transform 120ms ease-in-out;
 }
 
-.dropdown-menu.is-active {
+.main-header__icon-wrapper:hover .main-header__dropdown-menu {
     opacity: 1;
     visibility: visible;
     transform: translateY(0);
 }
 
-.dropdown-menu ul {
+.main-header__dropdown-list {
     list-style: none;
     padding: 0;
     margin: 0;
 }
 
-.dropdown-menu li {
+.main-header__dropdown-item {
     padding: 8px 15px;
 }
 
-.dropdown-menu li:hover {
+.main-header__dropdown-item:hover {
     background-color: #f4f4f4;
 }
 
-.dropdown-menu a {
+.main-header__dropdown-item a {
     text-decoration: none;
     color: var(--text-color);
     display: block;
     font-size: 0.9em;
 }
 
-.notifications-list {
+.main-header__dropdown-menu--notifications {
     min-width: 220px;
 }
 
-.notifications-list h4 {
+.main-header__dropdown-title {
     margin: 0 0 8px 15px;
     color: #555;
     font-size: 1em;
 }
 
-.notifications-list ul {
+.main-header__dropdown-menu--notifications .main-header__dropdown-list {
     border-top: 1px solid #eee;
     padding-top: 8px;
 }
 
+.main-header__dropdown-divider {
+    border: none;
+    border-top: 1px solid #eee;
+    margin: 8px 0;
+}
+
 /* Estilos para escritorio y tablets */
 @media (min-width: 768px) {
-    .top-header {
+    .main-header {
         padding: 0 20px;
     }
 
-    .header-left,
-    .header-center,
-    .header-right {
+    .main-header__left,
+    .main-header__center,
+    .main-header__right {
         gap: 20px;
     }
     
-    .logo {
+    .main-header__menu-icon {
+        display: none;
+    }
+    
+    .main-header__logo {
         font-size: 1.5em;
     }
 
-    .header-center {
+    .main-header__center {
         flex-grow: 1;
         justify-content: center;
     }
     
-    .search-shortcut {
-        display: flex; /* Se muestra en desktop */
+    .main-header__search-shortcut {
+        display: flex;
         flex-grow: 1;
         max-width: 600px;
         align-items: center;
-        background-color: var(--body-bg-color); /* Usamos la variable para el color de fondo */
+        background-color: var(--body-bg-color);
         padding: 8px 15px;
         border-radius: 20px;
         color: #666;
@@ -177,29 +201,29 @@ body {
         transition: background-color 0.3s ease;
     }
     
-    .search-shortcut:hover {
+    .main-header__search-shortcut:hover {
         background-color: #e0e2e5;
     }
     
-    .search-shortcut i {
+    .main-header__search-icon {
         margin-right: 8px;
     }
     
-    .icon-wrapper {
+    .main-header__icon-wrapper {
         font-size: var(--icon-size);
     }
     
-    .avatar {
+    .main-header__avatar {
         width: 40px;
         height: 40px;
     }
     
-    .badge {
+    .main-header__badge {
         font-size: 0.7em;
         padding: 2px 6px;
     }
 
-    .dropdown-menu {
+    .main-header__dropdown-menu {
         top: calc(100% + 15px);
     }
 }

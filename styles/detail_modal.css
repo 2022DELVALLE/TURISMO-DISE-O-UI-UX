@@ -11,7 +11,10 @@ body {
     background-color: var(--bg-color);
 }
 
-.modal-overlay {
+/* ============================================== */
+/* Bloque: modal                                  */
+/* ============================================== */
+.modal__overlay {
     position: fixed;
     top: 0;
     left: 0;
@@ -22,10 +25,10 @@ body {
     justify-content: center;
     align-items: center;
     z-index: 2000;
-    opacity: 1; /* Para fines de demostración, esto se controlaría con JS */
+    opacity: 1;
 }
 
-.modal-container {
+.modal {
     background-color: var(--modal-bg-color);
     border-radius: 12px;
     box-shadow: 0 5px 20px var(--shadow-color);
@@ -35,6 +38,23 @@ body {
     overflow-y: auto;
     position: relative;
     animation: fade-in-up 0.3s ease-out forwards;
+}
+
+.modal__close-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: transparent;
+    border: none;
+    font-size: 1.5em;
+    cursor: pointer;
+    color: #888;
+    z-index: 2001;
+}
+
+.modal__content {
+    display: flex;
+    flex-direction: column;
 }
 
 @keyframes fade-in-up {
@@ -48,24 +68,10 @@ body {
     }
 }
 
-.modal-close-btn {
-    position: absolute;
-    top: 15px;
-    right: 15px;
-    background: transparent;
-    border: none;
-    font-size: 1.5em;
-    cursor: pointer;
-    color: #888;
-    z-index: 2001;
-}
-
-.modal-content {
-    display: flex;
-    flex-direction: column;
-}
-
-.gallery-carousel {
+/* ============================================== */
+/* Bloque: gallery                                */
+/* ============================================== */
+.gallery {
     position: relative;
     width: 100%;
     height: 350px;
@@ -73,28 +79,34 @@ body {
     background-color: #000;
 }
 
-.carousel-item {
+.gallery__carousel {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.gallery__item {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    display: none; /* Oculto por defecto */
+    display: none;
     transition: opacity 0.5s ease-in-out;
 }
 
-.carousel-item.active {
+.gallery__item--active {
     display: block;
     opacity: 1;
 }
 
-.carousel-item img {
+.gallery__item img {
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
 
-.carousel-btn {
+.gallery__nav-btn {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
@@ -106,10 +118,10 @@ body {
     font-size: 1.2em;
 }
 
-.prev-btn { left: 0; border-radius: 0 5px 5px 0; }
-.next-btn { right: 0; border-radius: 5px 0 0 5px; }
+.gallery__nav-btn--prev { left: 0; border-radius: 0 5px 5px 0; }
+.gallery__nav-btn--next { right: 0; border-radius: 5px 0 0 5px; }
 
-.carousel-dots {
+.gallery__dots {
     position: absolute;
     bottom: 15px;
     left: 50%;
@@ -118,7 +130,7 @@ body {
     gap: 8px;
 }
 
-.dot {
+.gallery__dot {
     width: 10px;
     height: 10px;
     background-color: rgba(255, 255, 255, 0.5);
@@ -126,24 +138,27 @@ body {
     cursor: pointer;
 }
 
-.dot.active {
+.gallery__dot--active {
     background-color: white;
 }
 
-.detail-info {
+/* ============================================== */
+/* Bloque: detail                                 */
+/* ============================================== */
+.detail {
     padding: 30px;
 }
 
-h2 {
+.detail__title {
     font-size: 2em;
     margin: 0 0 20px;
 }
 
-.info-section {
+.detail__section {
     margin-bottom: 25px;
 }
 
-.info-section h4 {
+.detail__section-title {
     font-size: 1.2em;
     color: var(--primary-color);
     margin-bottom: 10px;
@@ -151,24 +166,24 @@ h2 {
     padding-bottom: 5px;
 }
 
-.description-text {
+.detail__description {
     line-height: 1.6;
     color: #555;
 }
 
-.read-more {
+.detail__read-more {
     color: var(--primary-color);
     cursor: pointer;
     font-weight: bold;
 }
 
-.action-buttons-group {
+.detail__actions {
     display: flex;
     gap: 15px;
     margin-bottom: 25px;
 }
 
-.action-btn {
+.detail__btn {
     flex: 1;
     padding: 12px;
     border-radius: 25px;
@@ -180,33 +195,33 @@ h2 {
     transition: background-color 0.2s ease;
 }
 
-.action-btn i {
+.detail__btn i {
     margin-right: 8px;
 }
 
-.action-btn:hover {
+.detail__btn:hover {
     background-color: #5c6bc0;
 }
 
-.key-info-list {
+.detail__list {
     list-style: none;
     padding: 0;
     margin: 0;
 }
 
-.key-info-list li {
+.detail__list-item {
     padding: 5px 0;
     color: #666;
 }
 
-.key-info-list i {
+.detail__list-item i {
     color: var(--primary-color);
     margin-right: 10px;
     width: 20px;
     text-align: center;
 }
 
-.map-placeholder {
+.detail__map-placeholder {
     width: 100%;
     height: 250px;
     background-color: #e0e0e0;
@@ -214,17 +229,17 @@ h2 {
     overflow: hidden;
 }
 
-.map-placeholder img {
+.detail__map-placeholder img {
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
 
-.reviews-section {
+.detail__section--reviews {
     margin-top: 25px;
 }
 
-.review-summary {
+.detail__review-summary {
     display: flex;
     align-items: center;
     gap: 10px;
@@ -232,22 +247,22 @@ h2 {
     color: var(--text-color);
 }
 
-.review-summary .review-rating {
+.detail__review-rating {
     font-weight: bold;
     color: var(--primary-color);
 }
 
-.review-summary i {
+.detail__review-summary i {
     color: gold;
 }
 
-.reviews-list {
+.detail__reviews-list {
     list-style: none;
     padding: 0;
     margin: 15px 0;
 }
 
-.reviews-list li {
+.detail__review-item {
     background-color: var(--bg-color);
     padding: 15px;
     border-radius: 8px;
@@ -256,26 +271,26 @@ h2 {
     color: #555;
 }
 
-.reviewer-name {
+.detail__reviewer-name {
     font-style: italic;
     color: #888;
 }
 
-.write-review-btn {
+.detail__btn--review {
     background-color: #2e7d32;
 }
 
-.write-review-btn:hover {
+.detail__btn--review:hover {
     background-color: #388e3c;
 }
 
 /* Responsividad para móviles */
 @media (min-width: 900px) {
-    .modal-content {
+    .modal__content {
         flex-direction: row;
         gap: 30px;
     }
-    .gallery-carousel, .detail-info {
+    .gallery, .detail {
         flex: 1;
     }
 }

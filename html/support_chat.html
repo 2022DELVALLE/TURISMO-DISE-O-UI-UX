@@ -9,46 +9,43 @@
 </head>
 <body>
 
-    <button class="chat-toggle-btn" aria-label="Abrir chat de soporte">
+    <button class="support-chat-app__toggle-btn" aria-label="Abrir chat de soporte">
         <i class="fas fa-comment-dots"></i>
     </button>
 
-    <div class="chat-window">
-        <div class="chat-header">
-            <div class="header-status">
-                <i class="fas fa-circle status-dot bot"></i>
-                <span class="status-text">Bot de Soporte</span>
+    <div class="support-chat-app__window">
+        <div class="support-chat-app__header">
+            <div class="support-chat-app__header-status">
+                <i class="fas fa-circle support-chat-app__status-dot support-chat-app__status-dot--bot"></i>
+                <span class="support-chat-app__status-text">Bot de Soporte</span>
             </div>
-            <button class="close-chat-btn" aria-label="Cerrar chat"><i class="fas fa-times"></i></button>
+            <button class="support-chat-app__close-btn" aria-label="Cerrar chat"><i class="fas fa-times"></i></button>
         </div>
 
-        <div class="chat-body">
-            <div class="message bot-message">
+        <div class="support-chat-app__body">
+            <div class="support-chat-app__message support-chat-app__message--bot">
                 <p>¡Hola! Soy tu asistente virtual. ¿En qué puedo ayudarte hoy?</p>
             </div>
             
-            <div class="quick-replies">
-                <button class="quick-reply-btn">Ayuda con un itinerario</button>
-                <button class="quick-reply-btn">Problema con la cuenta</button>
+            <div class="support-chat-app__quick-replies">
+                <button class="support-chat-app__quick-reply-btn">Ayuda con un itinerario</button>
+                <button class="support-chat-app__quick-reply-btn">Problema con la cuenta</button>
             </div>
 
-            <div class="typing-indicator" style="display: none;">
+            <div class="support-chat-app__typing-indicator" style="display: none;">
                 <div class="dot"></div>
                 <div class="dot"></div>
                 <div class="dot"></div>
             </div>
         </div>
 
-        <div class="chat-input-area">
-            <div class="quick-replies-area" style="display: none;">
-                </div>
-            <div class="input-wrapper">
-                <button class="attach-btn" aria-label="Adjuntar archivo"><i class="fas fa-paperclip"></i></button>
-                <input type="text" class="chat-input" placeholder="Escribe tu mensaje..." aria-label="Área de texto del chat">
-                <button class="send-btn" aria-label="Enviar mensaje"><i class="fas fa-paper-plane"></i></button>
+        <div class="support-chat-app__input-area">
+            <div class="support-chat-app__input-wrapper">
+                <button class="support-chat-app__attach-btn" aria-label="Adjuntar archivo"><i class="fas fa-paperclip"></i></button>
+                <input type="text" class="support-chat-app__input" placeholder="Escribe tu mensaje..." aria-label="Área de texto del chat">
+                <button class="support-chat-app__send-btn" aria-label="Enviar mensaje"><i class="fas fa-paper-plane"></i></button>
             </div>
         </div>
     </div>
-
 </body>
 </html>

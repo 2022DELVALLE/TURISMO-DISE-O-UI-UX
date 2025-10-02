@@ -7,15 +7,20 @@
     --shadow-color: rgba(0, 0, 0, 0.1);
 }
 
-body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    background-color: var(--bg-color);
-    padding: 40px 20px;
-    margin: 0;
-    display: flex;
-    justify-content: center;
-}
+/* * Estilos globales para la página, NO parte del componente.
+ * body {
+ * font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+ * background-color: var(--bg-color);
+ * padding: 40px 20px;
+ * margin: 0;
+ * display: flex;
+ * justify-content: center;
+ * }
+*/
 
+/* ============================================== */
+/* Bloque: itinerary-card                         */
+/* ============================================== */
 .itinerary-card {
     width: 100%;
     max-width: 400px;
@@ -31,7 +36,7 @@ body {
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
 }
 
-.card-header {
+.itinerary-card__header {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -40,41 +45,41 @@ body {
     margin-bottom: 15px;
 }
 
-.itinerary-title {
+.itinerary-card__title {
     margin: 0;
     font-size: 1.4em;
     color: var(--text-color);
 }
 
-.itinerary-duration {
+.itinerary-card__duration {
     font-size: 0.9em;
     color: #666;
 }
 
-.itinerary-duration i {
+.itinerary-card__duration i {
     color: var(--primary-color);
     margin-right: 5px;
 }
 
-.card-body {
+.itinerary-card__body {
     margin-bottom: 20px;
 }
 
-.creation-date {
+.itinerary-card__creation-date {
     font-size: 0.8em;
     color: #999;
     margin: 0 0 15px;
 }
 
 /* Mini timeline visual */
-.itinerary-timeline-visual {
+.itinerary-card__timeline-visual {
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 0 5px;
 }
 
-.timeline-step {
+.itinerary-card__timeline-step {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -82,12 +87,12 @@ body {
     text-align: center;
 }
 
-.timeline-step i {
+.itinerary-card__timeline-step i {
     font-size: 1.2em;
     color: var(--primary-color);
 }
 
-.step-label {
+.itinerary-card__step-label {
     font-size: 0.8em;
     color: #666;
     white-space: nowrap;
@@ -96,7 +101,7 @@ body {
     max-width: 80px;
 }
 
-.timeline-line {
+.itinerary-card__timeline-line {
     flex-grow: 1;
     height: 2px;
     background-color: #ddd;
@@ -104,13 +109,13 @@ body {
 }
 
 /* Acciones de la tarjeta */
-.card-actions {
+.itinerary-card__actions {
     display: flex;
     justify-content: space-between;
     gap: 10px;
 }
 
-.action-btn {
+.itinerary-card__action-btn {
     border: none;
     background-color: transparent;
     cursor: pointer;
@@ -121,30 +126,32 @@ body {
     transition: all 0.2s ease;
 }
 
-.action-btn i {
+.itinerary-card__action-btn i {
     font-size: 1.2em;
 }
 
-.play-btn {
+.itinerary-card__action-btn--play {
     background-color: var(--primary-color);
     color: white;
     font-weight: bold;
     flex-grow: 1;
 }
 
-.play-btn:hover {
+.itinerary-card__action-btn--play:hover {
     background-color: #5c6bc0;
 }
 
-.edit-btn:hover, .share-btn:hover, .delete-btn:hover {
+.itinerary-card__action-btn--edit:hover, 
+.itinerary-card__action-btn--share:hover, 
+.itinerary-card__action-btn--delete:hover {
     background-color: var(--bg-color);
 }
 
-.delete-btn {
+.itinerary-card__action-btn--delete {
     color: #d32f2f;
 }
 
-.delete-btn:hover {
+.itinerary-card__action-btn--delete:hover {
     color: #c62828;
 }
 

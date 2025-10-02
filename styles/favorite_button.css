@@ -5,22 +5,27 @@
     --text-color: #666;
 }
 
-body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    background-color: #f7f9fc;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-}
+/* * Estilos globales para el body (ejemplo de cómo se verían en otro archivo CSS)
+ * body {
+ * font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+ * background-color: #f7f9fc;
+ * display: flex;
+ * justify-content: center;
+ * align-items: center;
+ * min-height: 100vh;
+ * }
+*/
 
-.favorite-button-container {
+/* ============================================== */
+/* Bloque: favorite                               */
+/* ============================================== */
+.favorite {
     display: flex;
     align-items: center;
     gap: 10px;
 }
 
-.favorite-btn {
+.favorite__btn {
     border: 1px solid var(--border-color);
     background-color: white;
     width: 50px;
@@ -33,22 +38,40 @@ body {
     transition: all 0.2s ease;
 }
 
-.favorite-btn:hover {
+.favorite__btn:hover {
     border-color: var(--favorite-color);
     color: var(--favorite-color);
 }
 
-/* Estado activo del botón */
-.favorite-btn[aria-pressed="true"] {
+/* Modificador: Estado activo del botón */
+.favorite__btn[aria-pressed="true"] {
     border-color: var(--favorite-color);
     background-color: var(--favorite-color);
     color: white;
-    /* La animación se aplica al presionar */
     animation: pop-bounce 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
-.favorite-btn[aria-pressed="true"] .heart-icon {
+/* Elemento: Icono */
+.favorite__icon {
+    font-weight: 400; /* Ícono vacío por defecto */
+    transition: font-weight 0.2s ease;
+}
+
+.favorite__btn[aria-pressed="true"] .favorite__icon {
     font-weight: 900; /* Ícono sólido cuando está activo */
+}
+
+/* Elemento: Contador */
+.favorite__count {
+    font-size: 1.1em;
+    font-weight: bold;
+    color: var(--text-color);
+    transition: color 0.2s ease;
+}
+
+/* El contador cambia de color cuando el botón está activo */
+.favorite__btn[aria-pressed="true"] + .favorite__count {
+    color: var(--favorite-color);
 }
 
 /* Animación de "pop" y "bounce" */
@@ -56,22 +79,4 @@ body {
     0% { transform: scale(1); }
     50% { transform: scale(1.2); }
     100% { transform: scale(1); }
-}
-
-/* Estilo para el icono */
-.heart-icon {
-    /* Por defecto, es el ícono vacío */
-    transition: font-weight 0.2s ease;
-}
-
-/* El contador de favoritos */
-.favorite-count {
-    font-size: 1.1em;
-    font-weight: bold;
-    color: var(--text-color);
-}
-
-/* El contador cambia de color cuando el botón está activo */
-.favorite-btn[aria-pressed="true"] + .favorite-count {
-    color: var(--favorite-color);
 }
